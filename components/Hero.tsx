@@ -73,13 +73,23 @@ export default function Hero() {
             className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-[#0866E8]/20 via-[#02ABF9]/10 to-transparent blur-2xl"
           />
           <div className="reveal-img relative overflow-hidden rounded-[1.75rem] border border-white/60 shadow-2xl shadow-[#071B49]/25 ring-1 ring-[#071B49]/5">
+            {/* desktop visual */}
             <Image
               src="/images/hero-v2.webp"
               alt="Hargeisa HR Solution team collaborating in a modern office"
               width={1600}
               height={900}
               priority
-              className="h-full w-full object-cover"
+              className="hidden h-full w-full object-cover lg:block"
+            />
+            {/* mobile visual */}
+            <Image
+              src="/images/hero-mobile.webp"
+              alt="Hargeisa HR Solution team collaborating in a modern office"
+              width={900}
+              height={639}
+              priority
+              className="h-full w-full object-cover lg:hidden"
             />
             {/* light cinematic grade — does not cover faces */}
             <div
