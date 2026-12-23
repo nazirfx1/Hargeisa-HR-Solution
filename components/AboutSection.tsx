@@ -11,8 +11,8 @@ export default function AboutSection() {
   return (
     <section id="about" className="bg-ice dark:bg-navy/20">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="reveal-img overflow-hidden rounded-2xl shadow-xl">
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+          <div className="reveal-img relative h-52 overflow-hidden rounded-2xl shadow-xl sm:h-72 lg:h-auto lg:aspect-[3/2]">
             <Image
               src="/images/about.webp"
               alt="Hargeisa city skyline or professional team meeting"
@@ -27,33 +27,35 @@ export default function AboutSection() {
               {t.about.title}
             </h2>
 
-            <h3 className="font-heading mt-8 text-lg font-semibold text-ink dark:text-white">
+            <h3 className="font-heading mt-6 text-lg font-semibold text-ink dark:text-white sm:mt-8">
               {t.about.storyTitle}
             </h3>
-            <p className="mt-2 leading-relaxed text-ink/75 dark:text-ice/80">
+            <p className="mt-2 text-[15px] leading-relaxed text-ink/75 dark:text-ice/80 sm:text-base">
               {about.story}
             </p>
 
-            <div className="brand-gradient mt-8 rounded-2xl p-6 text-white shadow-lg">
-              <h3 className="font-heading text-lg font-semibold">
+            <div className="brand-gradient mt-6 rounded-2xl p-5 text-white shadow-lg sm:mt-8 sm:p-6">
+              <h3 className="font-heading text-base font-semibold sm:text-lg">
                 {t.about.missionTitle}
               </h3>
-              <p className="mt-2 leading-relaxed text-white/90">{about.mission}</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/90 sm:text-base">
+                {about.mission}
+              </p>
             </div>
 
-            <h3 className="font-heading mt-10 text-lg font-semibold text-ink dark:text-white">
+            <h3 className="font-heading mt-8 text-lg font-semibold text-ink dark:text-white sm:mt-10">
               {t.about.valuesTitle}
             </h3>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+            <ul className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-4 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:pb-0">
               {about.values.map((value) => (
                 <li
                   key={value.title}
-                  className="rounded-xl border border-ink/10 bg-white p-5 card-shadow dark:border-white/10 dark:bg-midnight/40"
+                  className="w-[200px] shrink-0 snap-start rounded-xl border border-ink/10 bg-white p-4 card-shadow dark:border-white/10 dark:bg-midnight/40 sm:w-auto"
                 >
                   <h4 className="font-heading text-sm font-semibold text-royal dark:text-cyan">
                     {value.title}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/70 dark:text-ice/75">
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-ink/70 dark:text-ice/75 sm:mt-2 sm:text-sm">
                     {value.description}
                   </p>
                 </li>
