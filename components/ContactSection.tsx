@@ -8,6 +8,7 @@ import { useSite } from "@/components/providers";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 const QUIZ_KEY = "hhr-quiz";
+const APPLY_KEY = "hhr-apply";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Tab = "employer" | "seeker";
@@ -17,9 +18,10 @@ type Errors = Partial<Record<"name" | "email" | "message" | "consent", string>>;
 interface EnquiryFormProps {
   kind: Tab;
   quizJson: string;
+  applyJob: string;
 }
 
-function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
+function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
   const { t } = useSite();
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -75,6 +77,11 @@ function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
       });
       const data: { ok?: boolean } = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
+        try {
+          sessionStorage.removeItem(APPLY_KEY);
+        } catch {
+          // ignore
+        }
         setStatus("success");
       } else {
         setStatus("error");
@@ -189,6 +196,9 @@ function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
           name="message"
           required
           rows={5}
+          defaultValue={
+            applyJob ? `Position: ${applyJob}` : undefined
+          }
           className={`${inputCls} resize-y`}
         />
         {errors.message && <p className={errCls}>{errors.message}</p>}
@@ -240,6 +250,7 @@ export default function ContactSection() {
   const { t } = useSite();
   const [tab, setTab] = useState<Tab>("employer");
   const [quizJson, setQuizJson] = useState("");
+  const [applyJob, setApplyJob] = useState("");
 
   useEffect(() => {
     const read = () => {
@@ -254,6 +265,19 @@ export default function ContactSection() {
     // Quiz may be completed after this section mounted — re-read on demand.
     window.addEventListener("hhr:quiz", read);
     return () => window.removeEventListener("hhr:quiz", read);
+  }, []);
+
+  useEffect(() => {
+    const read = () => {
+      try {
+        setApplyJob(sessionStorage.getItem(APPLY_KEY) ?? "");
+      } catch {
+        // ignore
+      }
+    };
+    queueMicrotask(read);
+    window.addEventListener("hhr:apply", read);
+    return () => window.removeEventListener("hhr:apply", read);
   }, []);
 
   const waUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage)}`;
@@ -345,6 +369,7 @@ export default function ContactSection() {
                     key={tab}
                     kind={tab}
                     quizJson={quizJson}
+                    applyJob={applyJob}
                   />
                 </motion.div>
               </AnimatePresence>

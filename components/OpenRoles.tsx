@@ -377,6 +377,17 @@ export default function OpenRoles() {
                                 )}
                                 <a
                                   href="#contact"
+                                  onClick={() => {
+                                    try {
+                                      sessionStorage.setItem(
+                                        "hhr-apply",
+                                        job.title,
+                                      );
+                                    } catch {
+                                      // storage unavailable
+                                    }
+                                    window.dispatchEvent(new Event("hhr:apply"));
+                                  }}
                                   className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-royal px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-royal/25 transition hover:bg-bright"
                                 >
                                   {t.jobs.apply}

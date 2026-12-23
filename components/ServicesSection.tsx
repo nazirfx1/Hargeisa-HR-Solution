@@ -373,15 +373,14 @@ export default function ServicesSection() {
           {/* dots */}
           <div
             className="mt-5 flex items-center justify-center gap-2"
-            role="tablist"
+            role="group"
             aria-label={t.services.title}
           >
             {site.services.map((service, i) => (
               <button
                 key={service.id}
                 type="button"
-                role="tab"
-                aria-selected={i === activeIndex}
+                aria-current={i === activeIndex ? "true" : undefined}
                 aria-label={service.title}
                 onClick={() => {
                   pauseAuto();
