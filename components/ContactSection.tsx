@@ -224,7 +224,7 @@ function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-xl brand-gradient px-6 font-semibold text-white shadow-lg shadow-royal/30 transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full brand-gradient px-6 font-semibold text-white shadow-lg shadow-royal/30 transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
       >
         {status === "sending"
           ? t.contact.sending

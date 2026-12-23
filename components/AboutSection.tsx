@@ -12,7 +12,7 @@ export default function AboutSection() {
     <section id="about" className="bg-ice dark:bg-navy/20">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-          <div className="reveal-img relative h-52 overflow-hidden rounded-2xl shadow-xl sm:h-72 lg:h-auto lg:aspect-[3/2]">
+          <div className="reveal-img order-2 relative h-44 overflow-hidden rounded-2xl shadow-xl sm:h-56 lg:order-1 lg:h-auto lg:aspect-[3/2]">
             <Image
               src="/images/about.webp"
               alt="Hargeisa city skyline or professional team meeting"
@@ -22,7 +22,7 @@ export default function AboutSection() {
             />
           </div>
 
-          <div>
+          <div className="order-1 lg:order-2">
             <h2 className="font-heading text-3xl font-bold text-ink sm:text-4xl dark:text-white">
               {t.about.title}
             </h2>
