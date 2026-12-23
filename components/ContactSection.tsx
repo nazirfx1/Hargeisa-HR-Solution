@@ -27,6 +27,7 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
   const { t } = useSite();
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [consent, setConsent] = useState(false);
 
   if (status === "success") {
     return (
@@ -256,6 +257,8 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
           <input
             type="checkbox"
             name="consent"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
             className="mt-1 h-5 w-5 shrink-0 accent-[#02abf9]"
           />
           <span>{t.contact.consent}</span>
@@ -265,8 +268,8 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
 
       <button
         type="submit"
-        disabled={status === "sending"}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full brand-gradient px-6 font-semibold text-white shadow-lg shadow-royal/30 transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        disabled={status === "sending" || !consent}
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full brand-gradient px-6 font-semibold text-white shadow-lg shadow-royal/30 transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {status === "sending"
           ? t.contact.sending
