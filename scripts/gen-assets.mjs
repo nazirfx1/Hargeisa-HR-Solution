@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const logoPath = path.join(root, "Hargeisa HR Solution Logo.png");
-const ceoPath = path.join(root, "CEO - Salma Mohamed Aidid.png");
+const ceoPath = path.join(root, "CEO - Salma Mohamed Aidid2.png");
 
 await mkdir(path.join(root, "public/brand"), { recursive: true });
 await mkdir(path.join(root, "public/icons"), { recursive: true });

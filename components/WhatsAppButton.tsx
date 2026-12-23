@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { site } from "@/content/site";
 
 export default function WhatsAppButton() {
@@ -21,7 +21,7 @@ export default function WhatsAppButton() {
         className="absolute inset-0 animate-ping rounded-full bg-[#02ABF9]/40"
       />
       <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#02ABF9] text-white shadow-lg transition-transform hover:scale-105">
-        <MessageCircle size={26} />
+        <WhatsAppIcon className="h-7 w-7" />
       </span>
     </a>
   );

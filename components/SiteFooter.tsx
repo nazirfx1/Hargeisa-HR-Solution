@@ -1,9 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import type { ComponentType } from "react";
-import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import type { ComponentType, ReactNode } from "react";
+import {
+  ArrowUp,
+  ChevronDown,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import { useSite } from "@/components/providers";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { site } from "@/content/site";
 
 const NAV = [
@@ -53,14 +60,14 @@ const SOCIAL_ICONS: Record<string, ComponentType> = {
   instagram: InstagramIcon,
 };
 
-export default function SiteFooter() {
+function DesktopFooter() {
   const { t } = useSite();
   const waHref = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(
     site.contact.whatsappMessage
   )}`;
 
   return (
-    <footer className="relative overflow-hidden bg-midnight text-white">
+    <div className="relative overflow-hidden bg-midnight text-white">
       {/* accent line + ambient glows */}
       <div
         aria-hidden="true"
@@ -233,7 +240,7 @@ export default function SiteFooter() {
                   className="flex items-center gap-2.5 text-ice/70 transition hover:text-cyan"
                 >
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-cyan">
-                    <MessageCircle size={15} aria-hidden="true" />
+                    <WhatsAppIcon className="h-4 w-4" />
                   </span>
                   WhatsApp
                 </a>
@@ -259,6 +266,206 @@ export default function SiteFooter() {
             />
           </button>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/* ================= Mobile footer (< lg) ================= */
+
+function MobileAccordion({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <details className="group rounded-2xl border border-white/10 bg-white/5">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold text-white [&::-webkit-details-marker]:hidden">
+        {title}
+        <ChevronDown
+          className="h-4 w-4 shrink-0 text-cyan transition-transform duration-300 group-open:rotate-180"
+          aria-hidden="true"
+        />
+      </summary>
+      <div className="border-t border-white/10 px-4 py-3">{children}</div>
+    </details>
+  );
+}
+
+function MobileFooter() {
+  const { t } = useSite();
+  const waHref = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(
+    site.contact.whatsappMessage
+  )}`;
+
+  return (
+    <div className="relative overflow-hidden bg-midnight text-white">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[30rem] max-w-none -translate-x-1/2 rounded-full bg-royal/25 blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6">
+        {/* Brand */}
+        <div className="flex items-center gap-4">
+          <div className="inline-block shrink-0 rounded-xl bg-white/95 px-3 py-2">
+            <Image
+              src="/brand/logo.png"
+              alt={site.name}
+              width={1200}
+              height={400}
+              className="h-9 w-auto"
+            />
+          </div>
+          <div className="min-w-0">
+            {site.headquarters && (
+              <p className="flex items-center gap-1.5 text-xs text-ice/60">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-cyan" aria-hidden="true" />
+                <span className="truncate">{site.headquarters}</span>
+              </p>
+            )}
+            <p className="mt-1 text-sm leading-snug text-ice/70">
+              {t.footer.tagline}
+            </p>
+          </div>
+        </div>
+
+        {/* Quick contact actions */}
+        <div className="mt-6 grid grid-cols-3 gap-2.5">
+          <a
+            href={site.contact.phoneHref}
+            className="flex min-h-14 flex-col items-center justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/5 text-ice/80 transition active:border-cyan active:text-cyan"
+          >
+            <Phone className="h-5 w-5 text-cyan" aria-hidden="true" />
+            <span className="text-[11px] font-semibold">{t.nav.contact}</span>
+          </a>
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-14 flex-col items-center justify-center gap-1.5 rounded-2xl bg-royal text-white shadow-lg shadow-royal/30 transition active:bg-bright"
+          >
+            <WhatsAppIcon className="h-5 w-5" />
+            <span className="text-[11px] font-semibold">WhatsApp</span>
+          </a>
+          <a
+            href={`mailto:${site.contact.email}`}
+            className="flex min-h-14 flex-col items-center justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/5 text-ice/80 transition active:border-cyan active:text-cyan"
+          >
+            <Mail className="h-5 w-5 text-cyan" aria-hidden="true" />
+            <span className="text-[11px] font-semibold">Email</span>
+          </a>
+        </div>
+
+        {/* Compact CTA */}
+        <div className="mt-4 grid grid-cols-2 gap-2.5">
+          <a
+            href="#contact"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-royal px-4 text-sm font-semibold text-white transition active:bg-bright"
+          >
+            {t.footer.ctaHire}
+          </a>
+          <a
+            href="#jobs"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/25 px-4 text-sm font-semibold text-white transition active:border-cyan active:text-cyan"
+          >
+            {t.footer.ctaJobs}
+          </a>
+        </div>
+
+        {/* Collapsible link groups */}
+        <div className="mt-6 space-y-2.5">
+          <MobileAccordion title={t.footer.quickLinks}>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+              {NAV.map(({ href, key }) => (
+                <li key={key}>
+                  <a
+                    href={href}
+                    className="text-sm text-ice/70 transition hover:text-white"
+                  >
+                    {t.nav[key]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </MobileAccordion>
+
+          <MobileAccordion title={t.footer.servicesTitle}>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+              {site.services.map((service) => (
+                <li key={service.id}>
+                  <a
+                    href="#services"
+                    className="text-sm text-ice/70 transition hover:text-white"
+                  >
+                    {service.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </MobileAccordion>
+        </div>
+
+        {/* Socials */}
+        {SOCIALS.length > 0 && (
+          <div className="mt-6">
+            <h3 className="font-heading text-xs font-semibold uppercase tracking-widest text-ice/60">
+              {t.footer.followUs}
+            </h3>
+            <div className="mt-3 flex gap-3">
+              {SOCIALS.map(({ key, label, href }) => {
+                const Icon = SOCIAL_ICONS[key];
+                return (
+                  <a
+                    key={key}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-ice/80 transition active:border-cyan active:text-cyan"
+                  >
+                    <Icon />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Bottom bar */}
+        <div className="mt-8 border-t border-white/10 pt-5">
+          <p className="text-xs leading-relaxed text-ice/50">{t.footer.privacy}</p>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="group mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 text-sm font-semibold text-ice/80 transition active:border-cyan active:text-cyan"
+          >
+            {t.footer.backToTop}
+            <ArrowUp
+              className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function SiteFooter() {
+  return (
+    <footer>
+      <div className="lg:hidden">
+        <MobileFooter />
+      </div>
+      <div className="hidden lg:block">
+        <DesktopFooter />
       </div>
     </footer>
   );

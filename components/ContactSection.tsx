@@ -2,9 +2,10 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CheckCircle2, Mail, MessageCircle, Phone } from "lucide-react";
+import { CheckCircle2, Mail, Phone } from "lucide-react";
 import { site } from "@/content/site";
 import { useSite } from "@/components/providers";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 const QUIZ_KEY = "hhr-quiz";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -295,7 +296,7 @@ export default function ContactSection() {
                   rel="noopener noreferrer"
                   className="flex min-h-11 items-center gap-3 text-ink/80 transition hover:text-royal dark:text-ice/90 dark:hover:text-cyan"
                 >
-                  <MessageCircle className="h-5 w-5 shrink-0 text-royal dark:text-cyan" aria-hidden="true" />
+                  <WhatsAppIcon className="h-5 w-5 shrink-0 text-[#25D366] dark:text-[#25D366]" />
                   WhatsApp
                 </a>
               </li>

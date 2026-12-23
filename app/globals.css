@@ -135,6 +135,53 @@ body {
   }
 }
 
+/* Founder portrait — zoom reveal + floating chip + ambient blob */
+@supports (animation-timeline: view()) {
+  .reveal-zoom {
+    clip-path: inset(14% 14% 14% 14% round 24px);
+    transform: scale(1.08);
+    animation: reveal-zoom linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 40%;
+  }
+
+  @keyframes reveal-zoom {
+    to {
+      clip-path: inset(0 0 0 0 round 24px);
+      transform: scale(1);
+    }
+  }
+
+  .founder-chip {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: founder-chip linear both;
+    animation-timeline: view();
+    animation-range: entry 35% cover 65%;
+  }
+}
+
+@keyframes founder-chip {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
 /* Wave-shaped section wipe */
 .wave-wipe {
   display: block;
@@ -251,6 +298,9 @@ body {
   .wave-path,
   .scroll-progress,
   .reveal-img,
+  .reveal-zoom,
+  .founder-chip,
+  .animate-float-soft,
   .timeline-draw,
   .timeline-traveler::before,
   .timeline-traveler::after {
@@ -262,13 +312,25 @@ body {
   .reveal-img {
     clip-path: none;
   }
+  .reveal-zoom {
+    clip-path: none;
+    transform: none;
+  }
+  .founder-chip {
+    opacity: 1;
+    transform: none;
+  }
+  .animate-float-soft {
+    transform: none;
+  }
   .scroll-progress {
     transform: scaleX(1);
   }
   .timeline-draw {
     transform: scaleY(1);
   }
-  .timeline-traveler::before {
+  .timeline-traveler::before,
+  .timeline-traveler::after {
     opacity: 0;
   }
 }
