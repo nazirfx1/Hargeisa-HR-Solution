@@ -10,11 +10,11 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { site } from "@/content/site";
 
 const NAV = [
+  { href: "#about", key: "about" },
   { href: "#services", key: "services" },
+  { href: "#founder", key: "founder" },
   { href: "#industries", key: "industries" },
   { href: "#process", key: "process" },
-  { href: "#about", key: "about" },
-  { href: "#founder", key: "founder" },
   { href: "#jobs", key: "jobs" },
   { href: "#faq", key: "faq" },
   { href: "#contact", key: "contact" },

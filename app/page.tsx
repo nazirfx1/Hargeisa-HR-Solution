@@ -21,13 +21,13 @@ export default function Home() {
       <main>
         <Hero />
         <PathsSection />
+        <AboutSection />
         <ServicesSection />
         <PartnersSection />
+        <FounderSection />
         <IndustriesSection />
         <HowWeWork />
         <NeedsQuiz />
-        <AboutSection />
-        <FounderSection />
         <OpenRoles />
         <FaqSection />
         <ContactSection />
