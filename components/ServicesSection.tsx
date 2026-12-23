@@ -124,7 +124,7 @@ const FALLBACK: ServiceDetail = {
   points: ["Tailored service scope", "Dedicated point of contact"],
 };
 
-const SLIDE_MS = 4500;
+const SLIDE_MS = 1200;
 
 export default function ServicesSection() {
   const { t, lang } = useSite();
@@ -281,10 +281,10 @@ export default function ServicesSection() {
                 <article
                   key={service.id}
                   data-service-slide
-                  className={`flex w-[86%] shrink-0 snap-center flex-col rounded-3xl border bg-white p-6 card-shadow-lg transition-opacity sm:w-[70%] ${
+                  className={`flex w-[86%] shrink-0 snap-center flex-col rounded-3xl border bg-white p-6 card-shadow-lg transition-all duration-500 ease-out sm:w-[70%] ${
                     isActive
-                      ? "border-royal/30 opacity-100"
-                      : "border-ink/10 opacity-90"
+                      ? "scale-100 border-royal/30 opacity-100"
+                      : "scale-[0.96] border-ink/10 opacity-80"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
