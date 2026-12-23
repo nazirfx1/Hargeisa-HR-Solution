@@ -253,7 +253,7 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
     <form
       onSubmit={handleSubmit}
       encType="multipart/form-data"
-      className="rounded-2xl border border-ink/10 bg-white p-5 card-shadow transition-all duration-300 hover:border-royal/25 hover:shadow-xl hover:shadow-royal/10 sm:p-6 dark:border-white/10 dark:bg-white/5 dark:hover:border-cyan/30 dark:hover:shadow-cyan/10"
+      className="rounded-2xl border border-ink/10 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-royal/30 hover:shadow-xl hover:shadow-royal/15 sm:p-6 dark:border-white/10 dark:bg-white/5 dark:hover:border-cyan/40 dark:hover:shadow-cyan/10"
       noValidate
     >
       <input type="hidden" name="kind" value={kind} />
@@ -545,7 +545,7 @@ export default function ContactSection() {
 
         <div className="mx-auto mt-8 grid max-w-5xl gap-8 lg:grid-cols-[1fr_1.4fr]">
           {/* direct contact card */}
-          <div className="h-fit rounded-2xl border border-ink/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <div className="h-fit rounded-2xl border border-ink/10 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-royal/30 hover:shadow-xl hover:shadow-royal/15 dark:border-white/10 dark:bg-white/5 dark:hover:border-cyan/40 dark:hover:shadow-cyan/10">
             <h3 className="font-heading text-lg font-semibold">{t.footer.contactTitle}</h3>
             <ul className="mt-4 space-y-4">
               <li>
