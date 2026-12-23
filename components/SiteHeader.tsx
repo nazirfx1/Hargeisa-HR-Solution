@@ -99,10 +99,10 @@ export default function SiteHeader() {
             className="inline-block rounded-lg bg-white/95 px-2.5 py-1.5"
           >
             <Image
-              src="/brand/logo.png"
+              src="/brand/logo-mobile.png"
               alt={site.name}
-              width={2172}
-              height={724}
+              width={1536}
+              height={1024}
               className="h-7 w-auto"
             />
           </Link>

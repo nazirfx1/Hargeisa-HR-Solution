@@ -316,10 +316,10 @@ function MobileFooter() {
         <div className="flex items-center gap-4">
           <div className="inline-block shrink-0 rounded-xl bg-white/95 px-3 py-2">
             <Image
-              src="/brand/logo.png"
+              src="/brand/logo-mobile.png"
               alt={site.name}
-              width={1200}
-              height={400}
+              width={1536}
+              height={1024}
               className="h-9 w-auto"
             />
           </div>
