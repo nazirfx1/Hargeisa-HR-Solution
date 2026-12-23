@@ -3,10 +3,12 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  ArrowUpRight,
   Briefcase,
   Building2,
   Check,
   CheckCircle2,
+  Clock,
   Loader2,
   Mail,
   MessageSquare,
@@ -473,6 +475,51 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
   );
 }
 
+function ChannelLink({
+  href,
+  label,
+  value,
+  icon,
+  chipCls,
+  external,
+}: {
+  href: string;
+  label: string;
+  value: string;
+  icon: ReactNode;
+  chipCls: string;
+  external?: boolean;
+}) {
+  return (
+    <li>
+      <a
+        href={href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        className="group flex min-h-16 items-center gap-4 rounded-2xl border border-transparent p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-royal/30 hover:bg-white hover:shadow-lg hover:shadow-royal/20 dark:hover:border-cyan/40 dark:hover:bg-white/5 dark:hover:shadow-cyan/10"
+      >
+        <span
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${chipCls}`}
+        >
+          {icon}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-ink/45 dark:text-ice/50">
+            {label}
+          </span>
+          <span className="block truncate text-sm font-semibold text-ink dark:text-white">
+            {value}
+          </span>
+        </span>
+        <ArrowUpRight
+          className="h-4 w-4 shrink-0 text-ink/25 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-royal dark:text-ice/40 dark:group-hover:text-cyan"
+          aria-hidden="true"
+        />
+      </a>
+    </li>
+  );
+}
+
 export default function ContactSection() {
   const { t } = useSite();
   const [tab, setTab] = useState<Tab>("employer");
@@ -543,45 +590,54 @@ export default function ContactSection() {
           {t.contact.subtitle}
         </p>
 
-        <div className="mx-auto mt-8 grid max-w-5xl gap-8 lg:grid-cols-[1fr_1.4fr]">
-          {/* direct contact card */}
-          <div className="h-fit rounded-2xl border border-ink/10 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-royal/30 hover:shadow-xl hover:shadow-royal/15 dark:border-white/10 dark:bg-white/5 dark:hover:border-cyan/40 dark:hover:shadow-cyan/10">
-            <h3 className="font-heading text-lg font-semibold">{t.footer.contactTitle}</h3>
-            <ul className="mt-4 space-y-4">
-              <li>
-                <a
-                  href={`mailto:${site.contact.email}`}
-                  className="flex min-h-11 items-center gap-3 text-ink/80 transition hover:text-royal dark:text-ice/90 dark:hover:text-cyan"
-                >
-                  <Mail className="h-5 w-5 shrink-0 text-royal dark:text-cyan" aria-hidden="true" />
-                  <span className="break-all">{site.contact.email}</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.contact.phoneHref}
-                  className="flex min-h-11 items-center gap-3 text-ink/80 transition hover:text-royal dark:text-ice/90 dark:hover:text-cyan"
-                >
-                  <Phone className="h-5 w-5 shrink-0 text-royal dark:text-cyan" aria-hidden="true" />
-                  {site.contact.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-11 items-center gap-3 text-ink/80 transition hover:text-royal dark:text-ice/90 dark:hover:text-cyan"
-                >
-                  <WhatsAppIcon className="h-5 w-5 shrink-0 text-[#25D366] dark:text-[#25D366]" />
-                  WhatsApp
-                </a>
-              </li>
-            </ul>
-          </div>
+        {/* unified contact card — channels + form */}
+        <div className="mx-auto mt-8 max-w-6xl overflow-hidden rounded-[2rem] border border-ink/10 bg-white shadow-xl shadow-royal/10 ring-1 ring-ink/5 dark:border-white/10 dark:bg-white/5 dark:shadow-black/40 dark:ring-white/10">
+          <div className="grid lg:grid-cols-[minmax(300px,360px)_1fr]">
+            {/* direct channels — every tile is a clickable action */}
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#EAF4FF] via-[#F6FAFF] to-white p-6 sm:p-8 dark:from-cyan/10 dark:via-transparent dark:to-transparent">
+              <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#0866E8]/15 blur-3xl dark:bg-cyan/15" />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-[#02ABF9]/15 blur-3xl dark:bg-royal/20" />
 
-          {/* tabs + form */}
-          <div>
+              <h3 className="font-heading relative text-lg font-bold text-ink dark:text-white">
+                {t.contact.directTitle}
+              </h3>
+              <p className="relative mt-1.5 text-sm leading-relaxed text-ink/60 dark:text-ice/60">
+                {t.contact.directSubtitle}
+              </p>
+
+              <ul className="relative mt-6 space-y-2.5">
+                <ChannelLink
+                  href={`mailto:${site.contact.email}`}
+                  label={t.contact.channelEmail}
+                  value={site.contact.email}
+                  chipCls="bg-royal/10 text-royal dark:bg-cyan/15 dark:text-cyan"
+                  icon={<Mail className="h-5 w-5" aria-hidden="true" />}
+                />
+                <ChannelLink
+                  href={site.contact.phoneHref}
+                  label={t.contact.channelCall}
+                  value={site.contact.phone}
+                  chipCls="bg-[#0866E8]/10 text-[#0866E8] dark:bg-cyan/15 dark:text-cyan"
+                  icon={<Phone className="h-5 w-5" aria-hidden="true" />}
+                />
+                <ChannelLink
+                  href={waUrl}
+                  label={t.contact.channelWhatsapp}
+                  value="WhatsApp"
+                  external
+                  chipCls="bg-[#25D366]/15 text-[#128C4B] dark:bg-[#25D366]/15 dark:text-[#4ADE80]"
+                  icon={<WhatsAppIcon className="h-5 w-5" />}
+                />
+              </ul>
+
+              <div className="relative mt-6 flex items-center gap-2.5 rounded-xl bg-white/70 px-4 py-3 text-xs font-medium text-ink/60 ring-1 ring-ink/10 backdrop-blur dark:bg-white/5 dark:text-ice/60 dark:ring-white/10">
+                <Clock className="h-4 w-4 shrink-0 text-royal dark:text-cyan" aria-hidden="true" />
+                {t.contact.responseTime}
+              </div>
+            </div>
+
+            {/* tabs + form */}
+            <div className="border-t border-ink/10 p-5 sm:p-8 lg:border-l lg:border-t-0 dark:border-white/10">
             <div
               role="tablist"
               aria-label={t.contact.title}
@@ -632,6 +688,7 @@ export default function ContactSection() {
                   />
                 </motion.div>
               </AnimatePresence>
+            </div>
             </div>
           </div>
         </div>
