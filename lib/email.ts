@@ -15,7 +15,7 @@ const BG = "#F6FAFF";
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://hargeisa.softlinksolution.org"
 ).replace(/\/$/, "");
-const LOGO_URL = `${SITE_URL}/brand/logo.png`;
+const LOGO_URL = `${SITE_URL}/brand/logo-email.png`;
 
 export interface EnquiryData {
   name: string;
@@ -79,19 +79,11 @@ function layout(opts: {
 <tr><td align="center" style="padding:32px 16px;">
 
   <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-    <!-- Brand header -->
-    <tr><td style="padding:0 8px 20px;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-        <tr>
-          <td style="vertical-align:middle;">
-            <img src="${LOGO_URL}" width="44" height="44" alt="Hargeisa HR Solution" style="display:block;border:0;border-radius:10px;" />
-          </td>
-          <td style="vertical-align:middle;padding-left:12px;">
-            <div style="font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:700;letter-spacing:0.4px;color:${NAVY};">HARGEISA HR SOLUTION</div>
-            <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:${BLUE};">HR solutions for Hargeisa &amp; beyond</div>
-          </td>
-        </tr>
-      </table>
+    <!-- Brand header — centered logo + wordmark -->
+    <tr><td style="padding:0 8px 24px;text-align:center;">
+      <img src="${LOGO_URL}" width="140" alt="Hargeisa HR Solution" style="display:inline-block;border:0;border-radius:14px;margin-bottom:14px;" />
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;letter-spacing:1.5px;color:${NAVY};">HARGEISA HR SOLUTION</div>
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${BLUE};margin-top:4px;">HR solutions for Hargeisa &amp; beyond</div>
     </td></tr>
 
     <!-- Accent bar (varies by form kind) -->
@@ -99,8 +91,10 @@ function layout(opts: {
 
     <!-- Card -->
     <tr><td style="background:#ffffff;border:1px solid ${LINE};border-top:none;border-radius:0 0 16px 16px;padding:32px 32px 28px;box-shadow:0 8px 30px rgba(7,27,73,0.06);">
-      <div style="display:inline-block;background:${a.softBg};border:1px solid ${a.main};color:${a.main};font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:16px;">${KIND_LABEL[opts.kind]}</div>
-      <h1 style="margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.25;font-weight:700;color:${NAVY};">${escapeHtml(opts.title)}</h1>
+      <div style="text-align:center;">
+        <div style="display:inline-block;background:${a.softBg};border:1px solid ${a.main};color:${a.main};font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:16px;">${KIND_LABEL[opts.kind]}</div>
+        <h1 style="margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.25;font-weight:700;color:${NAVY};">${escapeHtml(opts.title)}</h1>
+      </div>
       ${opts.intro ? `<p style="margin:0 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:${MUTED};">${opts.intro}</p>` : ""}
       ${opts.body}
     </td></tr>

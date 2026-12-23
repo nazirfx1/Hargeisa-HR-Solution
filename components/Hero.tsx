@@ -44,6 +44,7 @@ export default function Hero() {
           <div className="mt-9 flex flex-nowrap items-center justify-center gap-3 lg:justify-start">
             <a
               href="#contact"
+              onClick={() => window.dispatchEvent(new Event("hhr:employer"))}
               className="group flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#0866E8] px-5 py-2.5 text-[13px] font-semibold text-white shadow-lg shadow-[#0866E8]/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0757C4] hover:shadow-xl hover:shadow-[#0866E8]/40"
             >
               {t.hero.hireCta}
@@ -54,6 +55,7 @@ export default function Hero() {
             </a>
             <a
               href="#contact"
+              onClick={() => window.dispatchEvent(new Event("hhr:employer"))}
               className="group flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#071B49]/12 bg-white/80 px-5 py-2.5 text-[13px] font-semibold text-[#071B49] shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0866E8]/40 hover:text-[#0866E8]"
             >
               {t.hero.jobCta}

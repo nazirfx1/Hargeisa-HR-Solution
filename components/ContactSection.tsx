@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Mail, Phone } from "lucide-react";
 import { site } from "@/content/site";
@@ -27,6 +27,7 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
   const { t } = useSite();
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [consent, setConsent] = useState(false);
 
   if (status === "success") {
     return (
@@ -256,6 +257,8 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
           <input
             type="checkbox"
             name="consent"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
             className="mt-1 h-5 w-5 shrink-0 accent-[#02abf9]"
           />
           <span>{t.contact.consent}</span>
@@ -265,8 +268,8 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
 
       <button
         type="submit"
-        disabled={status === "sending"}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full brand-gradient px-6 font-semibold text-white shadow-lg shadow-royal/30 transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        disabled={status === "sending" || !consent}
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full brand-gradient px-6 font-semibold text-white shadow-lg shadow-royal/30 transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {status === "sending"
           ? t.contact.sending
@@ -299,18 +302,40 @@ export default function ContactSection() {
     return () => window.removeEventListener("hhr:quiz", read);
   }, []);
 
+  // Switch to a tab and focus its first field once mounted.
+  const goToTab = useCallback((target: Tab) => {
+    setTab(target);
+    window.setTimeout(() => {
+      document
+        .getElementById(`${target}-name`)
+        ?.focus({ preventScroll: true });
+    }, 350);
+  }, []);
+  const goToSeeker = useCallback(() => goToTab("seeker"), [goToTab]);
+
   useEffect(() => {
-    const read = () => {
+    const readApply = () => {
       try {
         setApplyJob(sessionStorage.getItem(APPLY_KEY) ?? "");
       } catch {
         // ignore
       }
     };
-    queueMicrotask(read);
-    window.addEventListener("hhr:apply", read);
-    return () => window.removeEventListener("hhr:apply", read);
-  }, []);
+    const activate = () => {
+      readApply();
+      goToSeeker();
+    };
+    const activateEmployer = () => goToTab("employer");
+    queueMicrotask(readApply);
+    window.addEventListener("hhr:apply", activate);
+    window.addEventListener("hhr:seeker", activate);
+    window.addEventListener("hhr:employer", activateEmployer);
+    return () => {
+      window.removeEventListener("hhr:apply", activate);
+      window.removeEventListener("hhr:seeker", activate);
+      window.removeEventListener("hhr:employer", activateEmployer);
+    };
+  }, [goToTab, goToSeeker]);
 
   const waUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage)}`;
 

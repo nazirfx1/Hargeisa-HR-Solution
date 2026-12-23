@@ -141,6 +141,9 @@ export default function OpenRoles() {
               </p>
               <a
                 href="#contact"
+                onClick={() => {
+                  window.dispatchEvent(new Event("hhr:seeker"));
+                }}
                 className="mt-7 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-royal px-7 py-3 font-semibold text-white shadow-md shadow-royal/25 transition hover:-translate-y-0.5 hover:bg-bright"
               >
                 {t.jobs.emptyCta}
