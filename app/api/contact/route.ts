@@ -158,6 +158,8 @@ export async function POST(req: NextRequest) {
     }
 
     const resend = new Resend(process.env.RESEND_API_KEY);
+
+    // 1) Notify the team
     const { error } = await resend.emails.send({
       from: FROM_EMAIL,
       to: TO_EMAIL,
@@ -177,6 +179,37 @@ export async function POST(req: NextRequest) {
     if (error) {
       console.error("[contact] Resend error:", error);
       return NextResponse.json({ ok: false }, { status: 500 });
+    }
+
+    // 2) Auto-reply confirmation to the visitor (best-effort)
+    const confirmSubject =
+      kind === "employer"
+        ? "We received your enquiry — Hargeisa HR Solution"
+        : "We received your application — Hargeisa HR Solution";
+    const confirmText = [
+      `Hello ${name},`,
+      "",
+      kind === "employer"
+        ? "Thank you for contacting Hargeisa HR Solution. We've received your enquiry and our team will get back to you shortly."
+        : "Thank you for applying to Hargeisa HR Solution. We've received your application and our team will review it and contact you about next steps.",
+      "",
+      "If you have any urgent questions, you can reach us on WhatsApp: +252 63 3143921",
+      "or email: hargeisa-hr@gmail.com",
+      "",
+      "— Hargeisa HR Solution, Hargeisa, Somaliland",
+    ].join("\n");
+
+    const { error: confirmError } = await resend.emails.send({
+      from: FROM_EMAIL,
+      to: email,
+      replyTo: TO_EMAIL,
+      subject: confirmSubject,
+      text: confirmText,
+    });
+
+    if (confirmError) {
+      // Don't fail the submission if only the auto-reply fails
+      console.error("[contact] Confirmation email error:", confirmError);
     }
 
     return NextResponse.json({ ok: true });
