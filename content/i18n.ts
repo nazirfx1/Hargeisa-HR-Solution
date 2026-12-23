@@ -117,6 +117,13 @@ const en = {
   },
   faq: {
     title: "Frequently asked questions",
+    subtitle: "Quick answers about our services, hiring process and how to reach us.",
+    searchPlaceholder: "Search questions…",
+    clearSearch: "Clear search",
+    noResults: "No matching questions — try another keyword or contact us directly.",
+    ctaTitle: "Still have questions?",
+    ctaBody: "Our team is happy to help — reach out any time.",
+    ctaButton: "Ask us directly",
   },
   contact: {
     title: "Get in touch",
@@ -286,6 +293,13 @@ const so: typeof en = {
   },
   faq: {
     title: "Su'aalaha la isweydiiyo",
+    subtitle: "Jawaabaha degdegga ah ee ku saabsan adeegyada, habka shaqo gelinta iyo sida loo xiriiro.",
+    searchPlaceholder: "Raadi su'aalaha…",
+    clearSearch: "Tirtir raadinta",
+    noResults: "Su'aalaha ku habboon ma jiro — eray kale tag ama ii la xiriir si toos ah.",
+    ctaTitle: "Ma weli su'aalo qabtaa?",
+    ctaBody: "Kooxdayadu waxay si toos ah u caawinaysaa — ii la xiriir goormeedba.",
+    ctaButton: "Na weydii si toos ah",
   },
   contact: {
     title: "La xiriir nagaa",
