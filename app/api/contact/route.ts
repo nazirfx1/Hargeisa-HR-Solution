@@ -52,23 +52,56 @@ function clientIp(req: NextRequest): string {
   return req.headers.get("x-real-ip") ?? "unknown";
 }
 
-function isValidCvType(name: string, type: string): boolean {
-  const ext = name.toLowerCase().split(".").pop() ?? "";
-  const mimeOk = ["application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"].includes(type);
-  const extOk = ext === "pdf" || ext === "docx";
-  return mimeOk || extOk;
+type CvKind = "pdf" | "docx";
+
+/**
+ * Verify the uploaded file's real content — extension and MIME type are
+ * client-controlled and meaningless, so we sniff the bytes instead:
+ * - PDF: "%PDF-" header plus a "%%EOF" marker in the trailing bytes
+ * - DOCX: ZIP container ("PK") that actually contains word/document.xml
+ *   (a bare ZIP renamed .docx does NOT pass)
+ */
+function detectCvContent(buf: Uint8Array): CvKind | null {
+  if (buf.length < 8) return null;
+  const node = Buffer.from(buf.buffer, buf.byteOffset, buf.byteLength);
+
+  const isPdf =
+    buf[0] === 0x25 && // %
+    buf[1] === 0x50 && // P
+    buf[2] === 0x44 && // D
+    buf[3] === 0x46 && // F
+    buf[4] === 0x2d; // -
+  if (isPdf) {
+    const tail = node.subarray(Math.max(0, node.length - 4096));
+    return tail.includes("%%EOF") ? "pdf" : null;
+  }
+
+  const isZip =
+    buf[0] === 0x50 && // P
+    buf[1] === 0x4b && // K
+    (buf[2] === 0x03 || buf[2] === 0x05 || buf[2] === 0x07) &&
+    (buf[3] === 0x04 || buf[3] === 0x06 || buf[3] === 0x08);
+  if (isZip) {
+    // OPC spec uses forward slashes; accept backslashes too for tools
+    // that emit Windows-style entry names.
+    return node.includes("word/document.xml") ||
+      node.includes("word\\document.xml")
+      ? "docx"
+      : null;
+  }
+
+  return null;
 }
 
-/** Check magic bytes: "%PDF" for PDF, "PK\x03\x04" zip header for DOCX. */
-async function hasValidMagicBytes(buf: Uint8Array): Promise<boolean> {
-  if (buf.length < 4) return false;
-  if (buf[0] === 0x25 && buf[1] === 0x50 && buf[2] === 0x44 && buf[3] === 0x46) {
-    return true; // %PDF
-  }
-  if (buf[0] === 0x50 && buf[1] === 0x4b && buf[2] === 0x03 && buf[3] === 0x04) {
-    return true; // PK zip (docx)
-  }
-  return false;
+/** Reduce an uploaded filename to a safe attachment name. */
+function sanitizeCvFilename(name: string, ext: CvKind): string {
+  const base = (name.split(/[\\/]/).pop() ?? "")
+    .replace(/\.[A-Za-z0-9]{1,8}$/, "") // drop any existing extension
+    .replace(/[^A-Za-z0-9._ -]/g, "_")
+    .replace(/\.{2,}/g, ".")
+    .trim()
+    .slice(0, 80);
+  return `${base || "cv"}.${ext}`;
 }
 
 export async function POST(req: NextRequest) {
@@ -105,20 +138,22 @@ export async function POST(req: NextRequest) {
     if (message.length < 10 || message.length > MAX_BODY_FIELD) errors.push("message");
     if (!["on", "true", "yes"].includes(consentRaw)) errors.push("consent");
 
-    // Optional CV file
+    // Optional CV file — content-sniffed, never trusted by name/MIME
     const cvField = formData.get("cv");
-    let cv: File | null = null;
+    let cv: { name: string; content: string } | null = null;
     if (cvField instanceof File && cvField.size > 0) {
       if (cvField.size > MAX_CV_BYTES) {
         errors.push("cv_size");
-      } else if (!isValidCvType(cvField.name, cvField.type)) {
-        errors.push("cv_type");
       } else {
-        const head = new Uint8Array(await cvField.slice(0, 8).arrayBuffer());
-        if (!(await hasValidMagicBytes(head))) {
+        const buf = new Uint8Array(await cvField.arrayBuffer());
+        const detected = detectCvContent(buf);
+        if (!detected) {
           errors.push("cv_type");
         } else {
-          cv = cvField;
+          cv = {
+            name: sanitizeCvFilename(cvField.name, detected),
+            content: Buffer.from(buf).toString("base64"),
+          };
         }
       }
     }
@@ -168,12 +203,7 @@ export async function POST(req: NextRequest) {
       html: admin.html,
       text: admin.text,
       attachments: cv
-        ? [
-            {
-              filename: cv.name || "cv.pdf",
-              content: Buffer.from(await cv.arrayBuffer()).toString("base64"),
-            },
-          ]
+        ? [{ filename: cv.name, content: cv.content }]
         : undefined,
     });
 
