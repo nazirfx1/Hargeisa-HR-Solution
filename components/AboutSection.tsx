@@ -65,7 +65,7 @@ function MobileAbout() {
         <div className="reveal-once relative mt-8">
           <div className="overflow-hidden rounded-[1.75rem] border border-ink/10 shadow-2xl shadow-navy/15">
             <Image
-              src="/images/about.webp"
+              src="/images/about-v2.webp"
               alt="Hargeisa city skyline or professional team meeting"
               width={1200}
               height={800}
@@ -152,7 +152,7 @@ export default function AboutSection() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="reveal-img overflow-hidden rounded-2xl shadow-xl">
             <Image
-              src="/images/about.webp"
+              src="/images/about-v2.webp"
               alt="Hargeisa city skyline or professional team meeting"
               width={1200}
               height={800}
