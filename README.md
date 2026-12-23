@@ -1,59 +1,130 @@
+<div align="center">
+
+<img src="public/brand/logo.png" alt="Hargeisa HR Solution" width="120" />
+
 # Hargeisa HR Solution
 
-Website for **Hargeisa HR Solution** — an HR solutions agency based in
-Hargeisa, Somaliland. Built with Next.js 16 (App Router), React 19,
-TypeScript and Tailwind CSS v4.
+### HR solutions for Hargeisa and beyond.
 
-## Features
+**A bilingual (English / Somali) corporate website for Hargeisa HR Solution —
+an HR solutions agency headquartered in Hargeisa, Somaliland.**
 
-- Bilingual site (English / Somali) with language toggle
-- Dark/light theme toggle
-- Services, industries, process, about, founder, jobs, FAQ and contact sections
-- Contact form backed by Resend email
-- WhatsApp floating button
-- PWA manifest + generated app icons and brand assets
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com)
 
-## Getting started
+![Hargeisa HR Solution homepage](homepage.png)
+
+</div>
+
+---
+
+## About
+
+Hargeisa HR Solution helps organisations find, hire and develop the right
+people — and helps job seekers find the right opportunity. This repository
+powers the company's public-facing website: a fast, fully bilingual,
+dark/light-aware marketing site with a contact pipeline, job listings and a
+progressive web app manifest.
+
+Founded in 2025 · Hargeisa, Somaliland
+
+## Highlights
+
+- 🌐 **Fully bilingual** — English & Somali with a seamless language toggle; all copy is data-driven
+- 🎨 **Themed & animated** — dark/light mode, cinematic hero visuals, animated section dividers and scroll reveals
+- ⚡ **Next.js 16 + Turbopack** — App Router, Cache Components and Partial Prefetching enabled
+- 📱 **Mobile-first & PWA-ready** — responsive layouts, generated icons and web app manifest
+- ✉️ **Contact pipeline** — enquiry form delivered via [Resend](https://resend.com)
+- 💬 **WhatsApp integration** — floating action button for direct engagement
+- 🧩 **Component-driven** — every section is a typed React component fed from a single content layer
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router, Turbopack) |
+| UI | [React 19](https://react.dev) + [TypeScript](https://www.typescriptlang.org) |
+| Styling | [Tailwind CSS v4](https://tailwindcss.com) (`@tailwindcss/turbopack`) |
+| Animation | CSS keyframes, `@property` registered custom properties, scroll reveals |
+| Icons | [Lucide React](https://lucide.dev) |
+| Email | [Resend](https://resend.com) (server-side contact form) |
+| Images | `next/image` + `sharp`, `.webp` assets |
+| SEO | `robots.ts`, `sitemap.ts`, Open Graph metadata, PWA manifest |
+| Deploy | [Vercel](https://vercel.com) (or any Node.js host) |
+
+## Project Structure
+
+```
+app/                  # App Router — pages, layout, metadata, API routes, icons
+  api/contact/        # Contact-form endpoint (Resend)
+  globals.css         # Tailwind v4 theme, brand tokens, animations
+components/           # Section components (Hero, Services, Jobs, FAQ, …)
+content/              # site.ts (structure/data) + i18n.ts (all copy, EN/SO)
+public/               # brand assets, images, icons, manifest assets
+scripts/              # gen-assets.mjs — regenerates logos/icons
+```
+
+> **Content rule:** components never hard-code text. All copy lives in
+> `content/site.ts` and `content/i18n.ts`. Items marked `TODO` hide
+themselves automatically until real content is provided.
+
+## Getting Started
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in the values
+cp .env.example .env.local   # then fill in the values below
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Environment variables
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Turbopack dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
 
-See `.env.example`:
+## Environment Variables
 
 | Variable | Purpose |
 | --- | --- |
 | `RESEND_API_KEY` | Resend API key for the contact form |
-| `CONTACT_TO_EMAIL` | Inbox that receives contact-form submissions |
+| `CONTACT_TO_EMAIL` | Inbox that receives enquiries |
 | `CONTACT_FROM_EMAIL` | Verified sender address on your Resend domain |
-| `NEXT_PUBLIC_SITE_URL` | Public site URL (metadata / canonical links) |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL (canonical links, metadata) |
 
-## Content
-
-All copy lives in `content/site.ts` and `content/i18n.ts` — components
-never hard-code text. Items still marked `TODO` hide themselves until
-real content is provided.
-
-## Brand assets
+## Brand Assets
 
 `public/brand/logo.png`, `public/brand/ceo.png` and the icons in
-`public/icons/` + `app/` were generated by `scripts/gen-assets.mjs`
-(run `node scripts/gen-assets.mjs` to regenerate). See `CREDITS.md`
-for image sources and licenses.
+`public/icons/` + `app/` are generated by `scripts/gen-assets.mjs`:
 
-## Deploy
+```bash
+node scripts/gen-assets.mjs
+```
 
-Deploy on [Vercel](https://vercel.com) (or any Node.js host):
+See [`CREDITS.md`](CREDITS.md) for image sources and licenses.
+
+## Deployment
+
+Deploys cleanly to **Vercel** — import the repo, set the environment
+variables above, and ship:
 
 ```bash
 npm run build
 npm start
 ```
 
-Set the environment variables above in the host's dashboard.
+## Branching
+
+| Branch | Purpose |
+| --- | --- |
+| `main` | Production — deployed to Vercel |
+| `dev` | Active development — review and merge into `main` when verified |
+
+## License
+
+© 2025 Hargeisa HR Solution. All rights reserved.

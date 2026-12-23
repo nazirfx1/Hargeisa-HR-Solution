@@ -2,17 +2,23 @@ export default function SectionDivider() {
   return (
     <div
       aria-hidden="true"
-      className="relative flex h-14 items-center justify-center overflow-hidden sm:h-20"
+      className="relative flex h-16 items-center justify-center overflow-hidden sm:h-24"
     >
-      {/* base hairline */}
-      <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-royal/25 to-transparent" />
+      {/* flowing gradient hairlines (two layers, opposite drift) */}
+      <div className="divider-line divider-line-a" />
+      <div className="divider-line divider-line-b" />
 
-      {/* traveling light beams */}
-      <div className="divider-beam absolute left-0 top-1/2 h-[3px] w-1/3 -translate-y-1/2 rounded-full bg-gradient-to-r from-transparent via-[#02ABF9] to-transparent blur-[1px]" />
-      <div className="divider-beam-slow absolute left-0 top-1/2 h-px w-1/4 -translate-y-1/2 rounded-full bg-gradient-to-r from-transparent via-[#0866E8]/70 to-transparent" />
+      {/* traveling light comets */}
+      <div className="divider-comet divider-comet-a" />
+      <div className="divider-comet divider-comet-b" />
 
-      {/* center diamond */}
-      <div className="divider-diamond relative z-10 h-2.5 w-2.5 rotate-45 rounded-[3px] bg-gradient-to-br from-[#0866E8] to-[#02ABF9] shadow-[0_0_12px_rgba(2,171,249,0.55)]" />
+      {/* center emblem: rotating conic ring + diamond on frosted chip */}
+      <div className="relative z-10 flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14">
+        <span className="divider-ring absolute inset-0 rounded-full" />
+        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-royal/15 bg-white/80 shadow-sm backdrop-blur-sm dark:border-white/15 dark:bg-white/10 sm:h-10 sm:w-10">
+          <span className="divider-diamond block h-2 w-2 rotate-45 rounded-[2px] bg-gradient-to-br from-[#0866E8] to-[#02ABF9]" />
+        </span>
+      </div>
     </div>
   );
 }
