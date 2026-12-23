@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { adminEmail, confirmationEmail } from "@/lib/email";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_BODY_FIELD = 5000;
 const MAX_CV_BYTES = 4 * 1024 * 1024; // 4 MB
 
-const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? "hargeisa-hr@gmail.com";
+const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? "nazirfxone@gmail.com";
 // TODO(production): onboarding@resend.dev only delivers to the Resend account owner.
 // Add a verified domain in Resend and set CONTACT_FROM_EMAIL to e.g.
 // "Hargeisa HR Solution <noreply@yourdomain.com>" before going live.
@@ -124,32 +125,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const lines = [
-      `Kind: ${kind}`,
-      `Name: ${name}`,
-      `Email: ${email}`,
-      phone ? `Phone: ${phone}` : null,
-      company ? `Company: ${company}` : null,
-      role ? `Role / Position: ${role}` : null,
-      "",
-      "Message:",
+    const admin = adminEmail({
+      kind: kind as "employer" | "seeker",
+      name,
+      email,
+      phone: phone || undefined,
+      company: company || undefined,
+      role: role || undefined,
       message,
-    ].filter((l): l is string => l !== null);
-
-    if (quiz) {
-      lines.push("", "--- Quiz results ---", quiz);
-    }
-
-    const subject =
-      kind === "employer"
-        ? `New employer enquiry — ${name}`
-        : `New job application — ${name}`;
+      quiz: quiz || undefined,
+      hasCv: Boolean(cv),
+    });
 
     // Dev fallback: without RESEND_API_KEY, log and accept so the form works locally.
     if (!process.env.RESEND_API_KEY) {
       console.info("[contact] RESEND_API_KEY missing — logging submission:\n", {
         to: TO_EMAIL,
-        subject,
+        subject: admin.subject,
         fields: { kind, name, email, phone, company, role },
         hasCv: Boolean(cv),
         quiz: quiz || null,
@@ -164,8 +156,9 @@ export async function POST(req: NextRequest) {
       from: FROM_EMAIL,
       to: TO_EMAIL,
       replyTo: email,
-      subject,
-      text: lines.join("\n"),
+      subject: admin.subject,
+      html: admin.html,
+      text: admin.text,
       attachments: cv
         ? [
             {
@@ -182,29 +175,18 @@ export async function POST(req: NextRequest) {
     }
 
     // 2) Auto-reply confirmation to the visitor (best-effort)
-    const confirmSubject =
-      kind === "employer"
-        ? "We received your enquiry — Hargeisa HR Solution"
-        : "We received your application — Hargeisa HR Solution";
-    const confirmText = [
-      `Hello ${name},`,
-      "",
-      kind === "employer"
-        ? "Thank you for contacting Hargeisa HR Solution. We've received your enquiry and our team will get back to you shortly."
-        : "Thank you for applying to Hargeisa HR Solution. We've received your application and our team will review it and contact you about next steps.",
-      "",
-      "If you have any urgent questions, you can reach us on WhatsApp: +252 63 3143921",
-      "or email: hargeisa-hr@gmail.com",
-      "",
-      "— Hargeisa HR Solution, Hargeisa, Somaliland",
-    ].join("\n");
+    const confirm = confirmationEmail({
+      kind: kind as "employer" | "seeker",
+      name,
+    });
 
     const { error: confirmError } = await resend.emails.send({
       from: FROM_EMAIL,
       to: email,
       replyTo: TO_EMAIL,
-      subject: confirmSubject,
-      text: confirmText,
+      subject: confirm.subject,
+      html: confirm.html,
+      text: confirm.text,
     });
 
     if (confirmError) {
