@@ -65,8 +65,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* RIGHT — cinematic visual */}
-        <div className="relative mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none">
+        {/* RIGHT — cinematic visual (full-bleed on mobile) */}
+        <div className="relative -mx-4 w-[calc(100%+2rem)] sm:-mx-6 sm:w-[calc(100%+3rem)] lg:mx-0 lg:w-full">
           {/* ambient glow behind the frame */}
           <div
             aria-hidden="true"
