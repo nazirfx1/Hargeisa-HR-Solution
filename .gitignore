@@ -46,3 +46,4 @@ node_modules/
 
 # allow the example env file to be committed
 !.env.example
+tmp-dl/
