@@ -25,21 +25,21 @@ function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
 
   if (status === "success") {
     return (
-      <div className="flex min-h-40 flex-col items-center justify-center rounded-xl border border-emerald-400/40 bg-emerald-500/10 p-8 text-center">
-        <CheckCircle2 className="h-12 w-12 text-emerald-400" aria-hidden="true" />
-        <p className="mt-4 text-lg font-semibold text-white">{t.contact.success}</p>
+      <div className="flex min-h-40 flex-col items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-50 p-8 text-center dark:bg-emerald-500/10">
+        <CheckCircle2 className="h-12 w-12 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+        <p className="mt-4 text-lg font-semibold text-ink dark:text-white">{t.contact.success}</p>
       </div>
     );
   }
 
   if (status === "error") {
     return (
-      <div className="flex min-h-40 flex-col items-center justify-center rounded-xl border border-red-400/40 bg-red-500/10 p-8 text-center">
-        <p className="text-lg font-semibold text-white">{t.contact.error}</p>
+      <div className="flex min-h-40 flex-col items-center justify-center rounded-xl border border-red-400/40 bg-red-50 p-8 text-center dark:bg-red-500/10">
+        <p className="text-lg font-semibold text-ink dark:text-white">{t.contact.error}</p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-white/25 px-5 font-semibold text-white transition hover:border-cyan hover:text-cyan"
+          className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-ink/20 px-5 font-semibold text-ink transition hover:border-royal hover:text-royal dark:border-white/25 dark:text-white dark:hover:border-cyan dark:hover:text-cyan"
         >
           OK
         </button>
@@ -84,15 +84,15 @@ function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
   }
 
   const inputCls =
-    "mt-1.5 w-full rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-ice/40 min-h-12 focus:border-cyan focus:outline-none";
-  const labelCls = "block text-sm font-medium text-ice/90";
-  const errCls = "mt-1 text-xs font-medium text-red-300";
+    "mt-1.5 w-full rounded-lg border border-ink/20 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 min-h-12 focus:border-royal focus:outline-none dark:border-white/20 dark:bg-white/5 dark:text-white dark:placeholder:text-ice/40 dark:focus:border-cyan";
+  const labelCls = "block text-sm font-medium text-ink/80 dark:text-ice/90";
+  const errCls = "mt-1 text-xs font-medium text-red-600 dark:text-red-300";
 
   return (
     <form
       onSubmit={handleSubmit}
       encType="multipart/form-data"
-      className="rounded-xl border border-white/10 bg-white/5 p-5 sm:p-6"
+      className="rounded-xl border border-ink/10 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-white/5"
       noValidate
     >
       <input type="hidden" name="kind" value={kind} />
@@ -203,13 +203,13 @@ function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
             name="cv"
             type="file"
             accept=".pdf,.docx"
-            className="mt-1.5 w-full text-sm text-ice/80 file:mr-4 file:rounded-lg file:border-0 file:bg-royal file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white"
+            className="mt-1.5 w-full text-sm text-ink/70 file:mr-4 file:rounded-lg file:border-0 file:bg-royal file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white dark:text-ice/80"
           />
         </div>
       )}
 
       <div className="mt-4">
-        <label className="flex items-start gap-3 text-sm text-ice/80">
+        <label className="flex items-start gap-3 text-sm text-ink/80 dark:text-ice/80">
           <input
             type="checkbox"
             name="consent"
@@ -254,37 +254,37 @@ export default function ContactSection() {
   const waUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage)}`;
 
   return (
-    <section id="contact" className="bg-midnight py-14 text-white sm:py-20">
+    <section id="contact" className="bg-ice py-14 text-ink dark:bg-midnight dark:text-white sm:py-20">
       {/* brand gradient accent bar */}
       <div className="brand-gradient h-1 w-full" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="font-heading text-center text-2xl font-bold sm:text-3xl">
           {t.contact.title}
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-center text-ice/70">
+        <p className="mx-auto mt-3 max-w-xl text-center text-ink/70 dark:text-ice/70">
           {t.contact.subtitle}
         </p>
 
         <div className="mx-auto mt-8 grid max-w-5xl gap-8 lg:grid-cols-[1fr_1.4fr]">
           {/* direct contact card */}
-          <div className="h-fit rounded-2xl border border-white/10 bg-white/5 p-6">
+          <div className="h-fit rounded-2xl border border-ink/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
             <h3 className="font-heading text-lg font-semibold">{t.footer.contactTitle}</h3>
             <ul className="mt-4 space-y-4">
               <li>
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="flex min-h-11 items-center gap-3 text-ice/90 transition hover:text-cyan"
+                  className="flex min-h-11 items-center gap-3 text-ink/80 transition hover:text-royal dark:text-ice/90 dark:hover:text-cyan"
                 >
-                  <Mail className="h-5 w-5 shrink-0 text-cyan" aria-hidden="true" />
+                  <Mail className="h-5 w-5 shrink-0 text-royal dark:text-cyan" aria-hidden="true" />
                   <span className="break-all">{site.contact.email}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={site.contact.phoneHref}
-                  className="flex min-h-11 items-center gap-3 text-ice/90 transition hover:text-cyan"
+                  className="flex min-h-11 items-center gap-3 text-ink/80 transition hover:text-royal dark:text-ice/90 dark:hover:text-cyan"
                 >
-                  <Phone className="h-5 w-5 shrink-0 text-cyan" aria-hidden="true" />
+                  <Phone className="h-5 w-5 shrink-0 text-royal dark:text-cyan" aria-hidden="true" />
                   {site.contact.phone}
                 </a>
               </li>
@@ -293,9 +293,9 @@ export default function ContactSection() {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-11 items-center gap-3 text-ice/90 transition hover:text-cyan"
+                  className="flex min-h-11 items-center gap-3 text-ink/80 transition hover:text-royal dark:text-ice/90 dark:hover:text-cyan"
                 >
-                  <MessageCircle className="h-5 w-5 shrink-0 text-cyan" aria-hidden="true" />
+                  <MessageCircle className="h-5 w-5 shrink-0 text-royal dark:text-cyan" aria-hidden="true" />
                   WhatsApp
                 </a>
               </li>
@@ -307,7 +307,7 @@ export default function ContactSection() {
             <div
               role="tablist"
               aria-label={t.contact.title}
-              className="flex rounded-lg bg-white/5 p-1 ring-1 ring-white/10"
+              className="flex rounded-lg bg-ink/5 p-1 ring-1 ring-ink/10 dark:bg-white/5 dark:ring-white/10"
             >
               {(["employer", "seeker"] as const).map((k) => (
                 <button
@@ -319,7 +319,7 @@ export default function ContactSection() {
                   className={`min-h-11 flex-1 rounded-md px-3 text-sm font-semibold transition sm:text-base ${
                     tab === k
                       ? "brand-gradient text-white"
-                      : "text-ice/70 hover:text-white"
+                      : "text-ink/60 hover:text-ink dark:text-ice/70 dark:hover:text-white"
                   }`}
                 >
                   {k === "employer" ? t.contact.employerTab : t.contact.seekerTab}
