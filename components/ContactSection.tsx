@@ -299,17 +299,33 @@ export default function ContactSection() {
     return () => window.removeEventListener("hhr:quiz", read);
   }, []);
 
+  // Switch to the seeker tab and focus its first field once mounted.
+  const goToSeeker = () => {
+    setTab("seeker");
+    window.setTimeout(() => {
+      document.getElementById("seeker-name")?.focus({ preventScroll: true });
+    }, 350);
+  };
+
   useEffect(() => {
-    const read = () => {
+    const readApply = () => {
       try {
         setApplyJob(sessionStorage.getItem(APPLY_KEY) ?? "");
       } catch {
         // ignore
       }
     };
-    queueMicrotask(read);
-    window.addEventListener("hhr:apply", read);
-    return () => window.removeEventListener("hhr:apply", read);
+    const activate = () => {
+      readApply();
+      goToSeeker();
+    };
+    queueMicrotask(readApply);
+    window.addEventListener("hhr:apply", activate);
+    window.addEventListener("hhr:seeker", activate);
+    return () => {
+      window.removeEventListener("hhr:apply", activate);
+      window.removeEventListener("hhr:seeker", activate);
+    };
   }, []);
 
   const waUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage)}`;
