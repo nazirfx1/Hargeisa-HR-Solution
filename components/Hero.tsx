@@ -75,7 +75,7 @@ export default function Hero() {
       <svg
         viewBox="0 0 1440 90"
         preserveAspectRatio="none"
-        className="block w-full text-ice dark:text-[#0a1a4a]"
+        className="block w-full text-white dark:text-[#0a1a4a]"
         aria-hidden="true"
       >
         <path

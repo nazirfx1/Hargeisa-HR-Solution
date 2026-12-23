@@ -8,7 +8,7 @@ export default function FaqSection() {
   const { t } = useSite();
 
   return (
-    <section id="faq" className="bg-ice dark:bg-navy/40">
+    <section id="faq" className="bg-white dark:bg-transparent">
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <h2 className="font-heading text-center text-3xl font-bold text-ink sm:text-4xl dark:text-white">
           {t.faq.title}

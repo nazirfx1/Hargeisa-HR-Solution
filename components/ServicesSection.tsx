@@ -57,7 +57,7 @@ export default function ServicesSection() {
       <svg
         viewBox="0 0 1440 80"
         preserveAspectRatio="none"
-        className="block h-10 w-full text-white sm:h-14 dark:text-ice/10"
+        className="block h-10 w-full text-royal/40 sm:h-14 dark:text-ice/10"
         aria-hidden="true"
       >
         <path

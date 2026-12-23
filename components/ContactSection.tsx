@@ -113,7 +113,7 @@ function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor={`${kind}-name`} className={labelCls}>
-            {t.contact.name} <span className="text-cyan">*</span>
+            {t.contact.name} <span className="text-royal dark:text-cyan">*</span>
           </label>
           <input
             id={`${kind}-name`}
@@ -127,7 +127,7 @@ function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
         </div>
         <div>
           <label htmlFor={`${kind}-email`} className={labelCls}>
-            {t.contact.email} <span className="text-cyan">*</span>
+            {t.contact.email} <span className="text-royal dark:text-cyan">*</span>
           </label>
           <input
             id={`${kind}-email`}
@@ -181,7 +181,7 @@ function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
 
       <div className="mt-4">
         <label htmlFor={`${kind}-message`} className={labelCls}>
-          {t.contact.message} <span className="text-cyan">*</span>
+          {t.contact.message} <span className="text-royal dark:text-cyan">*</span>
         </label>
         <textarea
           id={`${kind}-message`}

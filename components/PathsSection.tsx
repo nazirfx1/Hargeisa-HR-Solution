@@ -11,7 +11,7 @@ export default function PathsSection() {
   const [path, setPath] = useState<Path>("employer");
 
   return (
-    <section id="paths" className="bg-ice py-14 dark:bg-navy/40 sm:py-20">
+    <section id="paths" className="bg-white py-14 dark:bg-navy/40 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="font-heading text-center text-2xl font-bold text-ink dark:text-white sm:text-3xl">
           {t.paths.title}

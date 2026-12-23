@@ -40,7 +40,7 @@ export default function OpenRoles() {
 
   if (jobs.length === 0) {
     return (
-      <section id="jobs" className="bg-white dark:bg-transparent">
+      <section id="jobs" className="bg-ice dark:bg-navy/20">
         <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-heading text-3xl font-bold text-ink sm:text-4xl dark:text-white">
@@ -50,7 +50,7 @@ export default function OpenRoles() {
               {t.jobs.subtitle}
             </p>
           </div>
-          <div className="mx-auto mt-10 max-w-xl rounded-2xl border border-ink/10 bg-ice p-8 text-center dark:border-white/10 dark:bg-midnight/40">
+          <div className="mx-auto mt-10 max-w-xl rounded-2xl border border-ink/10 bg-white p-8 text-center dark:border-white/10 dark:bg-midnight/40">
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-royal/10 text-royal dark:text-cyan">
               <Briefcase className="h-6 w-6" aria-hidden="true" />
             </span>
@@ -74,7 +74,7 @@ export default function OpenRoles() {
   }
 
   return (
-    <section id="jobs" className="bg-ice/50 dark:bg-navy/20">
+    <section id="jobs" className="bg-ice dark:bg-navy/20">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-heading text-3xl font-bold text-ink sm:text-4xl dark:text-white">
