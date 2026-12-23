@@ -10,6 +10,10 @@ export type Partner = {
   url: string | null;
   /** Optional visual scale for logos that look small beside wide wordmarks. */
   scale?: number;
+  /** Render the logo on a navy tile — for white/light logos on white cards. */
+  darkTile?: boolean;
+  /** Intrinsic aspect ratio ("w / h") used to size the navy tile. */
+  logoAspect?: string;
 };
 
 export const partners: Partner[] = [
@@ -30,6 +34,9 @@ export const partners: Partner[] = [
     logo: "/partners/amal-bank.png",
     alt: "Amal Bank logo",
     url: "https://amalbankso.so",
+    // Official logo is white-on-transparent — needs a dark tile to be visible.
+    darkTile: true,
+    logoAspect: "316 / 37",
   },
   {
     name: "SONYO NGO",

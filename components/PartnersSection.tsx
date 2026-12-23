@@ -36,26 +36,47 @@ function PartnerCard({
   const body = (
     <>
       {partner.logo ? (
-        <span
-          className="relative flex items-center justify-center"
-          style={{
-            width: "var(--partner-logo-w)",
-            height: "var(--partner-logo-h)",
-          }}
-        >
-          <Image
-            src={partner.logo}
-            alt={partner.alt}
-            fill
-            sizes="(max-width: 640px) 45vw, 220px"
-            className="object-contain"
-            style={
-              partner.scale
-                ? { transform: `scale(${partner.scale})` }
-                : undefined
-            }
-          />
-        </span>
+        partner.darkTile ? (
+          // White/light logo — sits on a navy tile that hugs the logo's shape.
+          <span className="flex items-center justify-center rounded-lg bg-navy px-3 py-2">
+            <span
+              className="relative block"
+              style={{
+                width: "var(--partner-logo-w)",
+                aspectRatio: partner.logoAspect ?? "4 / 1",
+              }}
+            >
+              <Image
+                src={partner.logo}
+                alt={partner.alt}
+                fill
+                sizes="(max-width: 640px) 45vw, 220px"
+                className="object-contain"
+              />
+            </span>
+          </span>
+        ) : (
+          <span
+            className="relative flex items-center justify-center"
+            style={{
+              width: "var(--partner-logo-w)",
+              height: "var(--partner-logo-h)",
+            }}
+          >
+            <Image
+              src={partner.logo}
+              alt={partner.alt}
+              fill
+              sizes="(max-width: 640px) 45vw, 220px"
+              className="object-contain"
+              style={
+                partner.scale
+                  ? { transform: `scale(${partner.scale})` }
+                  : undefined
+              }
+            />
+          </span>
+        )
       ) : (
         <>
           <span className="flex items-center justify-center">
