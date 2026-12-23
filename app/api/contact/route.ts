@@ -1,18 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-import { adminEmail, confirmationEmail } from "@/lib/email";
+import {
+  adminEmployerEmail,
+  adminSeekerEmail,
+  confirmEmployerEmail,
+  confirmSeekerEmail,
+  type EnquiryData,
+} from "@/lib/email";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_BODY_FIELD = 5000;
 const MAX_CV_BYTES = 4 * 1024 * 1024; // 4 MB
 
 const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? "nazirfxone@gmail.com";
-// TODO(production): onboarding@resend.dev only delivers to the Resend account owner.
-// Add a verified domain in Resend and set CONTACT_FROM_EMAIL to e.g.
-// "Hargeisa HR Solution <noreply@yourdomain.com>" before going live.
+// Sending domain hargeisa.softlinksolution.org is verified in Resend.
+// Override via CONTACT_FROM_EMAIL if the sender address ever changes.
 const FROM_EMAIL =
   process.env.CONTACT_FROM_EMAIL ??
-  "Hargeisa HR Solution <onboarding@resend.dev>";
+  "Hargeisa HR Solution <noreply@hargeisa.softlinksolution.org>";
 
 // --- In-memory rate limit: max 5 submissions per hour per IP ---
 const RATE_LIMIT = 5;
@@ -125,8 +130,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const admin = adminEmail({
-      kind: kind as "employer" | "seeker",
+    const isEmployer = kind === "employer";
+    const enquiry: EnquiryData = {
       name,
       email,
       phone: phone || undefined,
@@ -135,7 +140,10 @@ export async function POST(req: NextRequest) {
       message,
       quiz: quiz || undefined,
       hasCv: Boolean(cv),
-    });
+    };
+    const admin = isEmployer
+      ? adminEmployerEmail(enquiry)
+      : adminSeekerEmail(enquiry);
 
     // Dev fallback: without RESEND_API_KEY, log and accept so the form works locally.
     if (!process.env.RESEND_API_KEY) {
@@ -175,10 +183,9 @@ export async function POST(req: NextRequest) {
     }
 
     // 2) Auto-reply confirmation to the visitor (best-effort)
-    const confirm = confirmationEmail({
-      kind: kind as "employer" | "seeker",
-      name,
-    });
+    const confirm = isEmployer
+      ? confirmEmployerEmail(enquiry)
+      : confirmSeekerEmail(enquiry);
 
     const { error: confirmError } = await resend.emails.send({
       from: FROM_EMAIL,

@@ -1,21 +1,23 @@
 // Branded HTML + plain-text email templates for the contact pipeline.
 // Table-based, inline-CSS markup for maximum email-client compatibility.
+// Two audiences × two form kinds: employer enquiry and job-seeker application.
 
 const NAVY = "#071B49";
 const BLUE = "#0866E8";
 const SKY = "#02ABF9";
+const GREEN = "#059669";
+const GREEN_SOFT = "#ECFDF5";
 const INK = "#1E293B";
 const MUTED = "#64748B";
 const LINE = "#E2E8F0";
 const BG = "#F6FAFF";
 
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://hargeisa-hr.com"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://hargeisa.softlinksolution.org"
 ).replace(/\/$/, "");
 const LOGO_URL = `${SITE_URL}/brand/logo.png`;
 
-export interface AdminEmailData {
-  kind: "employer" | "seeker";
+export interface EnquiryData {
   name: string;
   email: string;
   phone?: string;
@@ -26,10 +28,24 @@ export interface AdminEmailData {
   hasCv: boolean;
 }
 
-export interface ConfirmationEmailData {
-  kind: "employer" | "seeker";
-  name: string;
+export interface RenderedEmail {
+  subject: string;
+  html: string;
+  text: string;
 }
+
+type Kind = "employer" | "seeker";
+
+const KIND_LABEL: Record<Kind, string> = {
+  employer: "Employer enquiry",
+  seeker: "Job application",
+};
+
+// Visual identity per form kind — same brand shell, different accent.
+const ACCENT: Record<Kind, { main: string; soft: string; softBg: string }> = {
+  employer: { main: BLUE, soft: SKY, softBg: BG },
+  seeker: { main: GREEN, soft: "#34D399", softBg: GREEN_SOFT },
+};
 
 function escapeHtml(value: string): string {
   return value
@@ -40,14 +56,15 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-/** Wrap body HTML in the branded shell: gradient header, card, footer. */
+/** Wrap body HTML in the branded shell: header, accent bar, card, footer. */
 function layout(opts: {
+  kind: Kind;
   preheader: string;
-  badge?: string;
   title: string;
   intro?: string;
   body: string;
 }): string {
+  const a = ACCENT[opts.kind];
   return `<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -77,12 +94,12 @@ function layout(opts: {
       </table>
     </td></tr>
 
-    <!-- Accent bar -->
-    <tr><td style="height:4px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,${BLUE},${SKY});font-size:0;line-height:0;">&nbsp;</td></tr>
+    <!-- Accent bar (varies by form kind) -->
+    <tr><td style="height:4px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,${a.main},${a.soft});font-size:0;line-height:0;">&nbsp;</td></tr>
 
     <!-- Card -->
     <tr><td style="background:#ffffff;border:1px solid ${LINE};border-top:none;border-radius:0 0 16px 16px;padding:32px 32px 28px;box-shadow:0 8px 30px rgba(7,27,73,0.06);">
-      ${opts.badge ? `<div style="display:inline-block;background:${BG};border:1px solid ${BLUE};color:${BLUE};font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:16px;">${escapeHtml(opts.badge)}</div>` : ""}
+      <div style="display:inline-block;background:${a.softBg};border:1px solid ${a.main};color:${a.main};font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:16px;">${KIND_LABEL[opts.kind]}</div>
       <h1 style="margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.25;font-weight:700;color:${NAVY};">${escapeHtml(opts.title)}</h1>
       ${opts.intro ? `<p style="margin:0 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:${MUTED};">${opts.intro}</p>` : ""}
       ${opts.body}
@@ -114,17 +131,63 @@ function row(label: string, valueHtml: string): string {
   </tr>`;
 }
 
-/** Internal notification sent to the HR team. */
-export function adminEmail(d: AdminEmailData): {
-  subject: string;
-  html: string;
-  text: string;
-} {
-  const isEmployer = d.kind === "employer";
-  const subject = isEmployer
-    ? `New employer enquiry — ${d.name}`
-    : `New job application — ${d.name}`;
+function quizBlock(quiz: string): string {
+  return `<div style="margin-top:24px;padding:16px 18px;background:${BG};border-left:3px solid ${SKY};border-radius:0 8px 8px 0;">
+    <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:${BLUE};margin-bottom:8px;">Needs-quiz results</div>
+    <pre style="margin:0;font-family:'Courier New',monospace;font-size:12px;line-height:1.6;color:${INK};white-space:pre-wrap;word-break:break-word;">${escapeHtml(quiz)}</pre>
+  </div>`;
+}
 
+function messageBlock(message: string): string {
+  return `<div style="margin-top:24px;">
+    <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:${MUTED};margin-bottom:8px;">Message</div>
+    <div style="padding:16px 18px;background:${BG};border-radius:10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.7;color:${INK};white-space:pre-wrap;word-break:break-word;">${escapeHtml(message)}</div>
+  </div>`;
+}
+
+/** "What you sent us" summary card used in visitor confirmations. */
+function submissionSummary(d: EnquiryData, kind: Kind): string {
+  const rows = [
+    row("Name", escapeHtml(d.name)),
+    row("Email", escapeHtml(d.email)),
+    d.phone ? row("Phone / WhatsApp", escapeHtml(d.phone)) : "",
+    kind === "employer" && d.company
+      ? row("Company", escapeHtml(d.company))
+      : "",
+    kind === "seeker" && d.role ? row("Role / Position", escapeHtml(d.role)) : "",
+    kind === "seeker"
+      ? row(
+          "CV",
+          d.hasCv
+            ? '<span style="color:#059669;font-weight:600;">Attached to your application</span>'
+            : '<span style="color:' + MUTED + ';">Not attached</span>',
+        )
+      : "",
+  ].join("");
+
+  return `<div style="margin-top:24px;">
+    <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:${MUTED};margin-bottom:4px;">What you sent us</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>
+    ${messageBlock(d.message)}
+    ${d.quiz ? quizBlock(d.quiz) : ""}
+  </div>`;
+}
+
+function whatsappCta(): string {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0 8px;">
+    <tr><td style="border-radius:999px;background:${BLUE};">
+      <a href="https://wa.me/252633143921" style="display:inline-block;padding:13px 28px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">Chat with us on WhatsApp</a>
+    </td></tr>
+  </table>`;
+}
+
+// ---------------------------------------------------------------------------
+// ADMIN emails — internal notification to the HR team
+// ---------------------------------------------------------------------------
+
+/** Employer enquiry → admin. Shows only employer-form fields. */
+export function adminEmployerEmail(d: EnquiryData): RenderedEmail {
+  const subject = `New employer enquiry — ${d.name}`;
   const rows = [
     row("Name", escapeHtml(d.name)),
     row(
@@ -133,48 +196,79 @@ export function adminEmail(d: AdminEmailData): {
     ),
     d.phone ? row("Phone", escapeHtml(d.phone)) : "",
     d.company ? row("Company", escapeHtml(d.company)) : "",
-    d.role ? row("Role", escapeHtml(d.role)) : "",
-    row(
-      "CV",
-      d.hasCv
-        ? '<span style="color:#059669;font-weight:600;">Attached to this email</span>'
-        : '<span style="color:' +
-          MUTED +
-          ';">None attached</span>',
-    ),
   ].join("");
 
-  const quizBlock = d.quiz
-    ? `<div style="margin-top:24px;padding:16px 18px;background:${BG};border-left:3px solid ${SKY};border-radius:0 8px 8px 0;">
-         <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:${BLUE};margin-bottom:8px;">Needs-quiz results</div>
-         <pre style="margin:0;font-family:'Courier New',monospace;font-size:12px;line-height:1.6;color:${INK};white-space:pre-wrap;word-break:break-word;">${escapeHtml(d.quiz)}</pre>
-       </div>`
-    : "";
-
   const html = layout({
-    preheader: `${isEmployer ? "New employer enquiry" : "New job application"} from ${d.name}`,
-    badge: isEmployer ? "Employer enquiry" : "Job application",
-    title: isEmployer ? "New employer enquiry" : "New job application",
-    intro: `A new ${isEmployer ? "enquiry" : "application"} just came in through the website contact form.`,
+    kind: "employer",
+    preheader: `New employer enquiry from ${d.name}`,
+    title: "New employer enquiry",
+    intro: "A company just reached out through the website contact form.",
     body: `
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>
-      <div style="margin-top:24px;">
-        <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:${MUTED};margin-bottom:8px;">Message</div>
-        <div style="padding:16px 18px;background:${BG};border-radius:10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.7;color:${INK};white-space:pre-wrap;word-break:break-word;">${escapeHtml(d.message)}</div>
-      </div>
-      ${quizBlock}
+      ${messageBlock(d.message)}
+      ${d.quiz ? quizBlock(d.quiz) : ""}
       <p style="margin:24px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:${MUTED};">
         Reply directly to this email to respond to ${escapeHtml(d.name)} — the reply-to address is already set.
       </p>`,
   });
 
   const text = [
-    `${isEmployer ? "NEW EMPLOYER ENQUIRY" : "NEW JOB APPLICATION"}`,
+    "NEW EMPLOYER ENQUIRY",
     "",
     `Name:    ${d.name}`,
     `Email:   ${d.email}`,
     d.phone ? `Phone:   ${d.phone}` : null,
     d.company ? `Company: ${d.company}` : null,
+    "",
+    "Message:",
+    d.message,
+    d.quiz ? `\n--- Quiz results ---\n${d.quiz}` : null,
+  ]
+    .filter((l): l is string => l !== null)
+    .join("\n");
+
+  return { subject, html, text };
+}
+
+/** Job application → admin. Shows only seeker-form fields (incl. CV). */
+export function adminSeekerEmail(d: EnquiryData): RenderedEmail {
+  const subject = `New job application — ${d.name}`;
+  const rows = [
+    row("Name", escapeHtml(d.name)),
+    row(
+      "Email",
+      `<a href="mailto:${escapeHtml(d.email)}" style="color:${GREEN};text-decoration:none;">${escapeHtml(d.email)}</a>`,
+    ),
+    d.phone ? row("Phone", escapeHtml(d.phone)) : "",
+    d.role ? row("Role / Position", escapeHtml(d.role)) : "",
+    row(
+      "CV",
+      d.hasCv
+        ? '<span style="color:#059669;font-weight:600;">Attached to this email</span>'
+        : '<span style="color:' + MUTED + ';">None attached</span>',
+    ),
+  ].join("");
+
+  const html = layout({
+    kind: "seeker",
+    preheader: `New job application from ${d.name}`,
+    title: "New job application",
+    intro: "A candidate just applied through the website contact form.",
+    body: `
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>
+      ${messageBlock(d.message)}
+      ${d.quiz ? quizBlock(d.quiz) : ""}
+      <p style="margin:24px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:${MUTED};">
+        Reply directly to this email to respond to ${escapeHtml(d.name)} — the reply-to address is already set.
+      </p>`,
+  });
+
+  const text = [
+    "NEW JOB APPLICATION",
+    "",
+    `Name:    ${d.name}`,
+    `Email:   ${d.email}`,
+    d.phone ? `Phone:   ${d.phone}` : null,
     d.role ? `Role:    ${d.role}` : null,
     `CV:      ${d.hasCv ? "attached" : "none"}`,
     "",
@@ -188,41 +282,24 @@ export function adminEmail(d: AdminEmailData): {
   return { subject, html, text };
 }
 
-/** Auto-reply confirmation sent to the person who submitted the form. */
-export function confirmationEmail(d: ConfirmationEmailData): {
-  subject: string;
-  html: string;
-  text: string;
-} {
-  const isEmployer = d.kind === "employer";
-  const subject = isEmployer
-    ? "We received your enquiry — Hargeisa HR Solution"
-    : "We received your application — Hargeisa HR Solution";
+// ---------------------------------------------------------------------------
+// VISITOR emails — branded thank-you / notification echoing their submission
+// ---------------------------------------------------------------------------
 
-  const title = isEmployer
-    ? "Thank you for reaching out"
-    : "Application received";
-  const intro = isEmployer
-    ? `Hello ${d.name}, thank you for contacting Hargeisa HR Solution. We've received your enquiry and our team will get back to you shortly.`
-    : `Hello ${d.name}, thank you for applying to Hargeisa HR Solution. We've received your application and our team will review it and contact you about next steps.`;
-
-  const cta = `
-    <table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0 8px;">
-      <tr><td style="border-radius:999px;background:${BLUE};">
-        <a href="https://wa.me/252633143921" style="display:inline-block;padding:13px 28px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">Chat with us on WhatsApp</a>
-      </td></tr>
-    </table>`;
-
+/** Employer confirmation → visitor. */
+export function confirmEmployerEmail(d: EnquiryData): RenderedEmail {
+  const subject = "We received your enquiry — Hargeisa HR Solution";
   const html = layout({
-    preheader: "We received your message — Hargeisa HR Solution",
-    badge: "Confirmation",
-    title,
-    intro,
+    kind: "employer",
+    preheader: "We received your enquiry — Hargeisa HR Solution",
+    title: "Thank you for reaching out",
+    intro: `Hello ${d.name}, thank you for contacting Hargeisa HR Solution. We've received your enquiry and our team will get back to you shortly — usually within one business day.`,
     body: `
-      <p style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:${INK};">
-        In the meantime, feel free to browse our open roles or send us a message directly — we typically respond within one business day.
+      ${submissionSummary(d, "employer")}
+      <p style="margin:24px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.7;color:${INK};">
+        No need to send it again — this email is your copy. If anything looks wrong or you'd like to add details, just reply to this message or reach us directly.
       </p>
-      ${cta}
+      ${whatsappCta()}
       <p style="margin:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.7;color:${MUTED};">
         You can also reach us at
         <a href="mailto:hargeisa-hr@gmail.com" style="color:${BLUE};text-decoration:none;">hargeisa-hr@gmail.com</a>
@@ -233,15 +310,69 @@ export function confirmationEmail(d: ConfirmationEmailData): {
   const text = [
     `Hello ${d.name},`,
     "",
-    isEmployer
-      ? "Thank you for contacting Hargeisa HR Solution. We've received your enquiry and our team will get back to you shortly."
-      : "Thank you for applying to Hargeisa HR Solution. We've received your application and our team will review it and contact you about next steps.",
+    "Thank you for contacting Hargeisa HR Solution. We've received your enquiry and our team will get back to you shortly — usually within one business day.",
     "",
-    "If you have any urgent questions, reach us on WhatsApp: +252 63 3143921",
-    "or email: hargeisa-hr@gmail.com",
+    "WHAT YOU SENT US",
+    `Name:    ${d.name}`,
+    `Email:   ${d.email}`,
+    d.phone ? `Phone:   ${d.phone}` : null,
+    d.company ? `Company: ${d.company}` : null,
+    "",
+    "Message:",
+    d.message,
+    "",
+    "This email is your copy — no need to send it again. To add details, reply to this message or reach us on WhatsApp: +252 63 3143921 / hargeisa-hr@gmail.com",
     "",
     "— Hargeisa HR Solution, Hargeisa, Somaliland",
-  ].join("\n");
+  ]
+    .filter((l): l is string => l !== null)
+    .join("\n");
+
+  return { subject, html, text };
+}
+
+/** Job-seeker confirmation → visitor. */
+export function confirmSeekerEmail(d: EnquiryData): RenderedEmail {
+  const subject = "We received your application — Hargeisa HR Solution";
+  const html = layout({
+    kind: "seeker",
+    preheader: "We received your application — Hargeisa HR Solution",
+    title: "Application received",
+    intro: `Hello ${d.name}, thank you for applying to Hargeisa HR Solution. We've received your application${d.hasCv ? " and your CV" : ""} and our team will review it and contact you about next steps.`,
+    body: `
+      ${submissionSummary(d, "seeker")}
+      <p style="margin:24px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.7;color:${INK};">
+        No need to apply again — this email is your copy. If you'd like to add anything, just reply to this message or reach us directly.
+      </p>
+      ${whatsappCta()}
+      <p style="margin:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.7;color:${MUTED};">
+        You can also reach us at
+        <a href="mailto:hargeisa-hr@gmail.com" style="color:${BLUE};text-decoration:none;">hargeisa-hr@gmail.com</a>
+        or call/WhatsApp <strong>+252 63 3143921</strong>.
+      </p>`,
+  });
+
+  const text = [
+    `Hello ${d.name},`,
+    "",
+    "Thank you for applying to Hargeisa HR Solution. We've received your application and our team will review it and contact you about next steps.",
+    "",
+    "WHAT YOU SENT US",
+    `Name:    ${d.name}`,
+    `Email:   ${d.email}`,
+    d.phone ? `Phone:   ${d.phone}` : null,
+    d.role ? `Role:    ${d.role}` : null,
+    `CV:      ${d.hasCv ? "attached" : "none"}`,
+    "",
+    "Message:",
+    d.message,
+    "",
+    "This email is your copy — no need to apply again. To add details, reply to this message or reach us on WhatsApp: +252 63 3143921 / hargeisa-hr@gmail.com",
+    "",
+    "— Hargeisa HR Solution, Hargeisa, Somaliland",
+  ]
+    .filter((l): l is string => l !== null)
+    .join("\n");
 
   return { subject, html, text };
 }
