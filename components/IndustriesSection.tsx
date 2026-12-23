@@ -50,9 +50,9 @@ export default function IndustriesSection() {
             return (
               <li
                 key={industry}
-                className="w-[70%] shrink-0 snap-start rounded-xl border border-ink/10 bg-ice p-6 transition hover:border-royal/40 hover:shadow-lg sm:w-auto"
+                className="w-[70%] shrink-0 snap-start rounded-2xl border border-ink/10 bg-ice p-6 card-shadow transition hover:border-royal/40 hover:-translate-y-0.5 sm:w-auto"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-royal/10 text-royal dark:text-cyan">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-royal/10 text-royal dark:text-cyan">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="font-heading mt-4 text-base font-semibold text-ink dark:text-white">

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Light theme only — `dark:` utilities never apply (no .dark class is set). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-midnight: #001054;
   --color-navy: #011f71;
@@ -21,12 +24,6 @@
   --surface-alt: #eef5ff;
 }
 
-.dark {
-  --background: #001054;
-  --foreground: #eef5ff;
-  --surface-alt: #011f71;
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -41,16 +38,34 @@ body {
   font-family: var(--font-heading);
 }
 
+::selection {
+  background: #02abf9;
+  color: #ffffff;
+}
+
 /* Brand gradient: midnight -> royal -> cyan, echoing the logo wave */
 .brand-gradient {
   background-image: linear-gradient(120deg, #001054 0%, #005bd8 55%, #02abf9 100%);
 }
 
 .brand-gradient-text {
-  background-image: linear-gradient(100deg, #0088fb 0%, #02abf9 100%);
+  background-image: linear-gradient(100deg, #005bd8 0%, #02abf9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Modern soft card shadow */
+.card-shadow {
+  box-shadow:
+    0 1px 2px rgb(11 21 51 / 0.04),
+    0 8px 24px -8px rgb(0 31 113 / 0.12);
+}
+
+.card-shadow-lg {
+  box-shadow:
+    0 2px 4px rgb(11 21 51 / 0.05),
+    0 20px 40px -16px rgb(0 31 113 / 0.18);
 }
 
 /* Signature double wave — draws on scroll */

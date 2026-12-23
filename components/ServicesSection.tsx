@@ -98,7 +98,7 @@ export default function ServicesSection() {
             return (
               <li
                 key={service.id}
-                className="overflow-hidden rounded-xl border border-ink/10 bg-white dark:border-white/10 dark:bg-midnight/40"
+                className="overflow-hidden rounded-xl border border-ink/10 bg-white card-shadow dark:border-white/10 dark:bg-midnight/40"
               >
                 <button
                   type="button"
@@ -107,7 +107,7 @@ export default function ServicesSection() {
                   aria-controls={`service-panel-${service.id}`}
                   className="flex min-h-[56px] w-full items-center gap-4 px-5 py-4 text-left"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-royal/10 text-royal dark:text-cyan">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-royal/10 text-royal dark:text-cyan">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="flex-1">

@@ -44,7 +44,7 @@ export default function FounderSection() {
 
           <a
             href="#contact"
-            className="mt-8 inline-flex min-h-[44px] items-center rounded-lg brand-gradient px-6 py-3 font-semibold text-white shadow-lg shadow-royal/25 transition hover:opacity-90"
+            className="mt-8 inline-flex min-h-[44px] items-center rounded-xl brand-gradient px-6 py-3 font-semibold text-white shadow-lg shadow-royal/25 transition hover:opacity-90"
           >
             {t.founder.cta}
           </a>

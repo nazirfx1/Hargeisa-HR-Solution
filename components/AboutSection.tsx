@@ -48,7 +48,7 @@ export default function AboutSection() {
               {about.values.map((value) => (
                 <li
                   key={value.title}
-                  className="rounded-xl border border-ink/10 bg-white p-5 dark:border-white/10 dark:bg-midnight/40"
+                  className="rounded-xl border border-ink/10 bg-white p-5 card-shadow dark:border-white/10 dark:bg-midnight/40"
                 >
                   <h4 className="font-heading text-sm font-semibold text-royal dark:text-cyan">
                     {value.title}

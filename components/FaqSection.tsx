@@ -18,7 +18,7 @@ export default function FaqSection() {
           {site.faq.map((item, i) => (
             <details
               key={i}
-              className="group rounded-xl border border-ink/10 bg-white open:shadow-md dark:border-white/10 dark:bg-midnight/40"
+              className="group rounded-xl border border-ink/10 bg-white card-shadow open:shadow-lg dark:border-white/10 dark:bg-midnight/40"
             >
               <summary className="flex min-h-[56px] cursor-pointer items-center justify-between gap-4 px-5 py-4 font-heading text-base font-semibold text-ink dark:text-white">
                 {item.q}

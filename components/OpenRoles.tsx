@@ -62,7 +62,7 @@ export default function OpenRoles() {
             </p>
             <a
               href="#contact"
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-royal px-6 py-3 font-semibold text-white shadow-md transition hover:bg-bright"
+              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-royal px-6 py-3 font-semibold text-white shadow-md transition hover:bg-bright"
             >
               {t.jobs.emptyCta}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -116,7 +116,7 @@ export default function OpenRoles() {
           {visible.map((job) => (
             <li
               key={job.id}
-              className="flex flex-col rounded-xl border border-ink/10 bg-white p-6 dark:border-white/10 dark:bg-midnight/40"
+              className="flex flex-col rounded-2xl border border-ink/10 bg-white p-6 card-shadow dark:border-white/10 dark:bg-midnight/40"
             >
               <h3 className="font-heading text-lg font-semibold text-ink dark:text-white">
                 {job.title}

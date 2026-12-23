@@ -118,7 +118,7 @@ export default function NeedsQuiz() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25 }}
-              className="rounded-2xl border border-royal/15 bg-ice p-6 text-center dark:border-white/10 dark:bg-navy/40 sm:p-10"
+              className="rounded-2xl border border-royal/15 bg-ice p-6 card-shadow text-center dark:border-white/10 dark:bg-navy/40 sm:p-10"
             >
               <h2 className="font-heading text-2xl font-bold text-ink dark:text-white sm:text-3xl">
                 {t.quiz.title}
@@ -129,7 +129,7 @@ export default function NeedsQuiz() {
               <button
                 type="button"
                 onClick={start}
-                className="mt-6 inline-flex min-h-12 items-center rounded-lg bg-royal px-8 font-semibold text-white transition hover:bg-bright"
+                className="mt-6 inline-flex min-h-12 items-center rounded-xl bg-royal px-8 font-semibold text-white transition hover:bg-bright"
               >
                 {t.quiz.start}
               </button>
@@ -143,7 +143,7 @@ export default function NeedsQuiz() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25 }}
-              className="rounded-2xl border border-royal/15 bg-ice p-6 dark:border-white/10 dark:bg-navy/40 sm:p-8"
+              className="rounded-2xl border border-royal/15 bg-ice p-6 card-shadow dark:border-white/10 dark:bg-navy/40 sm:p-8"
             >
               {/* progress */}
               <div className="flex items-center justify-between text-sm font-medium text-ink/60 dark:text-ice/60">
@@ -208,7 +208,7 @@ export default function NeedsQuiz() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25 }}
-              className="rounded-2xl border border-royal/15 bg-ice p-6 dark:border-white/10 dark:bg-navy/40 sm:p-10"
+              className="rounded-2xl border border-royal/15 bg-ice p-6 card-shadow dark:border-white/10 dark:bg-navy/40 sm:p-10"
             >
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-8 w-8 text-royal" aria-hidden="true" />
@@ -232,7 +232,7 @@ export default function NeedsQuiz() {
                 <button
                   type="button"
                   onClick={sendToContact}
-                  className="inline-flex min-h-12 items-center rounded-lg bg-royal px-6 font-semibold text-white transition hover:bg-bright"
+                  className="inline-flex min-h-12 items-center rounded-xl bg-royal px-6 font-semibold text-white transition hover:bg-bright"
                 >
                   {t.quiz.contactCta}
                 </button>

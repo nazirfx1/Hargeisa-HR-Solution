@@ -92,7 +92,7 @@ function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
     <form
       onSubmit={handleSubmit}
       encType="multipart/form-data"
-      className="rounded-xl border border-ink/10 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-white/5"
+      className="rounded-2xl border border-ink/10 bg-white p-5 card-shadow sm:p-6 dark:border-white/10 dark:bg-white/5"
       noValidate
     >
       <input type="hidden" name="kind" value={kind} />
@@ -223,7 +223,7 @@ function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-lg brand-gradient px-6 font-semibold text-white shadow-lg shadow-royal/30 transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-xl brand-gradient px-6 font-semibold text-white shadow-lg shadow-royal/30 transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
       >
         {status === "sending"
           ? t.contact.sending
