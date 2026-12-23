@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useSite } from "@/components/providers";
-import { site } from "@/content/site";
 
 export default function Hero() {
   const { t } = useSite();
@@ -33,10 +32,7 @@ export default function Hero() {
         {/* LEFT — content */}
         <div>
           <p className="mb-6 inline-flex w-fit items-center gap-2.5 rounded-full border border-[#0866E8]/20 bg-white/70 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#0866E8] shadow-sm shadow-[#0866E8]/10 backdrop-blur-md">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0866E8] opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0866E8]" />
-            </span>
+            <span className="h-1.5 w-1.5 rounded-full bg-[#0866E8]" aria-hidden="true" />
             {t.hero.eyebrow}
           </p>
           <h1 className="font-heading text-4xl font-extrabold leading-[1.06] tracking-tight text-[#071B49] sm:text-5xl xl:text-[4.25rem]">
@@ -45,24 +41,24 @@ export default function Hero() {
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[#071B49]/65 lg:mx-0">
             {t.hero.subtitle}
           </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+          <div className="mt-9 flex flex-nowrap items-center justify-center gap-3 lg:justify-start">
             <a
               href="#contact"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#0866E8] px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-[#0866E8]/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0757C4] hover:shadow-2xl hover:shadow-[#0866E8]/40"
+              className="group flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#0866E8] px-5 py-2.5 text-[13px] font-semibold text-white shadow-lg shadow-[#0866E8]/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0757C4] hover:shadow-xl hover:shadow-[#0866E8]/40"
             >
               {t.hero.hireCta}
               <ArrowRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
                 aria-hidden="true"
               />
             </a>
             <a
               href="#contact"
-              className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#071B49]/12 bg-white/80 px-7 py-3.5 text-sm font-semibold text-[#071B49] shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0866E8]/40 hover:text-[#0866E8]"
+              className="group flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#071B49]/12 bg-white/80 px-5 py-2.5 text-[13px] font-semibold text-[#071B49] shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0866E8]/40 hover:text-[#0866E8]"
             >
               {t.hero.jobCta}
               <ArrowRight
-                className="h-4 w-4 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#0866E8]"
+                className="h-3.5 w-3.5 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#0866E8]"
                 aria-hidden="true"
               />
             </a>
@@ -85,20 +81,15 @@ export default function Hero() {
               priority
               className="h-full w-full object-cover"
             />
-            {/* cinematic color grade + bottom blend into page bg */}
+            {/* light cinematic grade — does not cover faces */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071B49]/30 via-[#0866E8]/5 to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0866E8]/10 via-transparent to-white/10"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#EAF4FF]/25 via-transparent to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#EAF4FF]/30 via-transparent to-transparent"
             />
-            {/* glass location chip */}
-            <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3.5 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-md">
-              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-              {site.headquarters}
-            </div>
           </div>
         </div>
       </div>
