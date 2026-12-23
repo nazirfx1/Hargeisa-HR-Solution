@@ -32,15 +32,13 @@ export default function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <div className="inline-block rounded-xl border border-ink/10 bg-white px-3 py-2 shadow-sm">
-              <Image
-                src="/brand/logo.png"
-                alt={site.name}
-                width={1200}
-                height={400}
-                className="h-10 w-auto sm:h-12"
-              />
-            </div>
+            <Image
+              src="/brand/logo.png"
+              alt={site.name}
+              width={1200}
+              height={400}
+              className="h-10 w-auto sm:h-12"
+            />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink/70">
               {t.footer.tagline}
             </p>

@@ -10,7 +10,9 @@ import {
   TrendingUp,
   ShieldCheck,
   Handshake,
-  ChevronDown,
+  ChevronRight,
+  CheckCircle2,
+  MessageSquareText,
   type LucideIcon,
 } from "lucide-react";
 import { site } from "@/content/site";
@@ -27,37 +29,117 @@ const ICONS: Record<string, LucideIcon> = {
   Handshake,
 };
 
-// Short generic descriptions per service id (TODO: replace with approved copy).
-const DESCRIPTIONS: Record<string, string> = {
-  recruitment:
-    "We find, screen and present qualified candidates for your open roles — so your team can focus on interviewing the best fit.",
-  "executive-search":
-    "Discreet, targeted search for senior and leadership positions, backed by deep local market knowledge.",
-  "hr-consulting":
-    "Practical HR advice for growing organisations — from structure and policies to workforce planning.",
-  "payroll-admin":
-    "Accurate, on-time payroll processing and day-to-day HR administration, handled with care.",
-  training:
-    "Customised training and development programmes that build skills your team actually uses.",
-  performance:
-    "Performance frameworks, reviews and feedback systems that help people and teams improve.",
-  "policy-compliance":
-    "Clear HR policies and compliance guidance aligned with local labour practices.",
-  outsourcing:
-    "Flexible HR outsourcing so you get expert support without building an in-house department.",
+// Per-service copy (TODO: replace with client-approved content).
+interface ServiceDetail {
+  description: string;
+  points: string[];
+}
+
+const DETAILS: Record<string, ServiceDetail> = {
+  recruitment: {
+    description:
+      "We find, screen and present qualified candidates for your open roles — so your team can focus on interviewing the best fit.",
+    points: [
+      "Role profiling and job description support",
+      "Sourced, screened and shortlisted candidates",
+      "Reference and qualification checks",
+      "Interview coordination and feedback summaries",
+    ],
+  },
+  "executive-search": {
+    description:
+      "Discreet, targeted search for senior and leadership positions, backed by deep local market knowledge.",
+    points: [
+      "Leadership competency mapping",
+      "Confidential headhunting approach",
+      "Market mapping and talent pipeline",
+      "Offer negotiation support",
+    ],
+  },
+  "hr-consulting": {
+    description:
+      "Practical HR advice for growing organisations — from structure and policies to workforce planning.",
+    points: [
+      "HR audits and needs assessment",
+      "Organisation design and reporting lines",
+      "Workforce planning",
+      "HR strategy workshops",
+    ],
+  },
+  "payroll-admin": {
+    description:
+      "Accurate, on-time payroll processing and day-to-day HR administration, handled with care.",
+    points: [
+      "Monthly payroll processing",
+      "Leave and attendance administration",
+      "Employee records management",
+      "Statutory deduction guidance",
+    ],
+  },
+  training: {
+    description:
+      "Customised training and development programmes that build skills your team actually uses.",
+    points: [
+      "Needs analysis and training plans",
+      "Workshops and seminars",
+      "On-the-job coaching support",
+      "Training reports and follow-up",
+    ],
+  },
+  performance: {
+    description:
+      "Performance frameworks, reviews and feedback systems that help people and teams improve.",
+    points: [
+      "Performance appraisal design",
+      "Goal setting (KPIs / OKRs)",
+      "Review cycle facilitation",
+      "Feedback and improvement plans",
+    ],
+  },
+  "policy-compliance": {
+    description:
+      "Clear HR policies and compliance guidance aligned with local labour practices.",
+    points: [
+      "Employee handbook drafting",
+      "Policy review and updates",
+      "Labour compliance checks",
+      "Dispute resolution guidance",
+    ],
+  },
+  outsourcing: {
+    description:
+      "Flexible HR outsourcing so you get expert support without building an in-house department.",
+    points: [
+      "Dedicated HR support retainer",
+      "Recruitment process outsourcing",
+      "HR administration outsourcing",
+      "Scalable as you grow",
+    ],
+  },
+};
+
+const FALLBACK: ServiceDetail = {
+  description: "We provide tailored HR support for your organisation.",
+  points: ["Tailored service scope", "Dedicated point of contact"],
 };
 
 export default function ServicesSection() {
-  const { t } = useSite();
-  const [openId, setOpenId] = useState<string | null>(null);
+  const { t, lang } = useSite();
+  const [activeId, setActiveId] = useState<string>(
+    site.services[0]?.id ?? "",
+  );
+  const active =
+    site.services.find((s) => s.id === activeId) ?? site.services[0];
+  const detail = DETAILS[active.id] ?? FALLBACK;
+  const ActiveIcon = ICONS[active.icon] ?? Briefcase;
 
   return (
-    <section id="services" className="relative bg-ice dark:bg-navy/40">
-      {/* decorative double wave divider (blends from the previous light section) */}
+    <section id="services" className="relative bg-ice">
+      {/* decorative double wave divider */}
       <svg
         viewBox="0 0 1440 80"
         preserveAspectRatio="none"
-        className="block h-10 w-full text-royal/40 sm:h-14 dark:text-ice/10"
+        className="block h-10 w-full text-royal/40 sm:h-14"
         aria-hidden="true"
       >
         <path
@@ -81,70 +163,120 @@ export default function ServicesSection() {
         />
       </svg>
 
-      <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-24 lg:pt-12">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-heading text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+          <h2 className="font-heading text-3xl font-bold text-ink sm:text-4xl">
             {t.services.title}
           </h2>
-          <p className="mt-4 text-lg text-ink/70 dark:text-ice/80">
-            {t.services.subtitle}
-          </p>
+          <p className="mt-4 text-lg text-ink/70">{t.services.subtitle}</p>
         </div>
 
-        <ul className="mt-12 space-y-4">
-          {site.services.map((service) => {
-            const Icon = ICONS[service.icon] ?? Briefcase;
-            const open = openId === service.id;
-            return (
-              <li
-                key={service.id}
-                className="overflow-hidden rounded-xl border border-ink/10 bg-white card-shadow dark:border-white/10 dark:bg-midnight/40"
-              >
+        <div className="mt-12 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8">
+          {/* Sidebar — horizontal scrollable tabs on mobile, vertical nav on desktop */}
+          <div
+            role="tablist"
+            aria-label={t.services.title}
+            aria-orientation="horizontal"
+            className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:thin] lg:flex-col lg:overflow-visible lg:pb-0"
+          >
+            {site.services.map((service) => {
+              const Icon = ICONS[service.icon] ?? Briefcase;
+              const isActive = service.id === activeId;
+              return (
                 <button
+                  key={service.id}
                   type="button"
-                  onClick={() => setOpenId(open ? null : service.id)}
-                  aria-expanded={open}
-                  aria-controls={`service-panel-${service.id}`}
-                  className="flex min-h-[56px] w-full items-center gap-4 px-5 py-4 text-left"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="service-detail-panel"
+                  onClick={() => setActiveId(service.id)}
+                  className={`group flex min-h-[52px] w-auto shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-left transition lg:w-full ${
+                    isActive
+                      ? "border-royal/30 bg-white card-shadow-lg"
+                      : "border-ink/10 bg-white/60 hover:border-royal/30 hover:bg-white"
+                  }`}
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-royal/10 text-royal dark:text-cyan">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition ${
+                      isActive
+                        ? "bg-royal text-white"
+                        : "bg-royal/10 text-royal group-hover:bg-royal/20"
+                    }`}
+                  >
+                    <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                   </span>
-                  <span className="flex-1">
-                    <span className="block font-heading text-base font-semibold text-ink dark:text-white">
+                  <span className="min-w-0">
+                    <span className="block truncate font-heading text-sm font-semibold text-ink">
                       {service.title}
                     </span>
-                    <span className="mt-0.5 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:bg-amber-400/10 dark:text-amber-300">
-                      {service.status}
-                    </span>
+                    {isActive && (
+                      <span className="mt-0.5 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-800">
+                        {service.status}
+                      </span>
+                    )}
                   </span>
-                  <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-ink/50 transition-transform duration-300 dark:text-ice/60 ${
-                      open ? "rotate-180" : ""
+                  <ChevronRight
+                    className={`ml-auto hidden h-4 w-4 shrink-0 text-royal transition-transform lg:block ${
+                      isActive ? "translate-x-0.5" : "-translate-x-1 opacity-0 group-hover:opacity-100"
                     }`}
                     aria-hidden="true"
                   />
                 </button>
-                <div
-                  id={`service-panel-${service.id}`}
-                  role="region"
-                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-                    open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <div className="px-5 pb-5 pl-[76px]">
-                      <p className="text-sm leading-relaxed text-ink/75 dark:text-ice/80">
-                        {DESCRIPTIONS[service.id] ??
-                          "We provide tailored HR support for your organisation."}
-                      </p>
-                    </div>
-                  </div>
+              );
+            })}
+          </div>
+
+          {/* Detail panel */}
+          <div
+            id="service-detail-panel"
+            role="tabpanel"
+            className="rounded-2xl border border-ink/10 bg-white p-6 card-shadow-lg sm:p-8"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-royal/10 text-royal">
+                  <ActiveIcon className="h-7 w-7" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="font-heading text-xl font-bold text-ink sm:text-2xl">
+                    {active.title}
+                  </h3>
+                  <span className="mt-1 inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-medium text-amber-800">
+                    {active.status}
+                  </span>
                 </div>
-              </li>
-            );
-          })}
-        </ul>
+              </div>
+              <a
+                href="#contact"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-royal px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-royal/25 transition hover:bg-bright"
+              >
+                <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+                {lang === "en" ? "Discuss this service" : "La hadal Adeeggan"}
+              </a>
+            </div>
+
+            <p className="mt-6 max-w-3xl text-base leading-relaxed text-ink/75">
+              {detail.description}
+            </p>
+
+            <h4 className="font-heading mt-8 text-sm font-semibold uppercase tracking-wider text-royal">
+              {lang === "en" ? "What's included" : "Waa ku jira"}
+            </h4>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {detail.points.map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <CheckCircle2
+                    className="mt-0.5 h-5 w-5 shrink-0 text-bright"
+                    aria-hidden="true"
+                  />
+                  <span className="text-sm leading-relaxed text-ink/80">
+                    {point}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

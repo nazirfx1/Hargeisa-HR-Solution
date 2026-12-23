@@ -48,11 +48,7 @@ export default function SiteHeader() {
       <div className="scroll-progress" aria-hidden="true" />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo on a white panel keeps the navy wordmark legible */}
-        <Link
-          href="#top"
-          className="flex min-w-[150px] items-center rounded-xl border border-ink/10 bg-white px-3 py-1.5 shadow-sm"
-          aria-label={site.name}
-        >
+        <Link href="#top" aria-label={site.name}>
           <Image
             src="/brand/logo.png"
             alt={site.name}
