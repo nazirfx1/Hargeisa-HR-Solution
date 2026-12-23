@@ -150,13 +150,14 @@ export default function ServicesSection() {
     });
   }, [activeId]);
 
-  // Auto-scroll the mobile tab strip (like the industries carousel);
-  // selection only changes when a tab is tapped. Pauses on interaction.
+  // Auto-scroll the mobile tab strip (like the industries carousel) and keep
+  // the centered tab selected, so its detail card is the one displayed.
+  // Pauses on interaction; desktop sidebar is unaffected.
   useEffect(() => {
     const el = mobileTabsRef.current;
     if (!el) return;
 
-    const mq = window.matchMedia("(max-width: 639px)");
+    const mq = window.matchMedia("(max-width: 1023.98px)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const pause = () => {
@@ -165,6 +166,35 @@ export default function ServicesSection() {
       resumeTimer.current = setTimeout(() => {
         pausedRef.current = false;
       }, 3000);
+    };
+
+    // Select the tab nearest the horizontal center of the scroller.
+    const syncActive = () => {
+      if (!mq.matches) return;
+      const center = el.scrollLeft + el.clientWidth / 2;
+      let bestId: string | null = null;
+      let bestDist = Infinity;
+      el.querySelectorAll<HTMLElement>("[data-service-tab]").forEach((tab) => {
+        const tabCenter = tab.offsetLeft + tab.offsetWidth / 2;
+        const dist = Math.abs(tabCenter - center);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestId = tab.dataset.serviceTab ?? null;
+        }
+      });
+      if (bestId) {
+        const id: string = bestId;
+        setActiveId((prev) => (prev === id ? prev : id));
+      }
+    };
+
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        syncActive();
+      });
     };
 
     const step = () => {
@@ -180,13 +210,16 @@ export default function ServicesSection() {
     };
 
     const timer = setInterval(step, 2500);
+    el.addEventListener("scroll", onScroll, { passive: true });
     el.addEventListener("pointerdown", pause);
     el.addEventListener("touchmove", pause, { passive: true });
     el.addEventListener("wheel", pause, { passive: true });
 
     return () => {
       clearInterval(timer);
+      if (raf) cancelAnimationFrame(raf);
       if (resumeTimer.current) clearTimeout(resumeTimer.current);
+      el.removeEventListener("scroll", onScroll);
       el.removeEventListener("pointerdown", pause);
       el.removeEventListener("touchmove", pause);
       el.removeEventListener("wheel", pause);
@@ -194,7 +227,7 @@ export default function ServicesSection() {
   }, []);
 
   return (
-    <section id="services" className="relative bg-ice">
+    <section id="services" className="relative overflow-x-clip bg-ice">
       {/* decorative double wave divider */}
       <svg
         viewBox="0 0 1440 80"
@@ -231,14 +264,14 @@ export default function ServicesSection() {
           <p className="mt-4 text-lg text-ink/70">{t.services.subtitle}</p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8">
+        <div className="mt-12 grid min-w-0 gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8">
           {/* Mobile: modern pill scroller with edge fade */}
           <div className="relative lg:hidden">
             <div
               ref={mobileTabsRef}
               role="tablist"
               aria-label={t.services.title}
-              className="flex gap-2 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex snap-x snap-mandatory gap-2 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {site.services.map((service) => {
                 const Icon = ICONS[service.icon] ?? Briefcase;
@@ -252,7 +285,7 @@ export default function ServicesSection() {
                     aria-controls="service-detail-panel"
                     data-service-tab={service.id}
                     onClick={() => setActiveId(service.id)}
-                    className={`flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition ${
+                    className={`flex min-h-[44px] shrink-0 snap-center items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition ${
                       isActive
                         ? "brand-gradient border-transparent text-white shadow-lg shadow-royal/25"
                         : "border-ink/10 bg-white text-ink/75 hover:border-royal/40 hover:text-royal"
@@ -334,7 +367,7 @@ export default function ServicesSection() {
           <div
             id="service-detail-panel"
             role="tabpanel"
-            className="rounded-2xl border border-ink/10 bg-white p-6 card-shadow-lg sm:p-8"
+            className="min-w-0 rounded-2xl border border-ink/10 bg-white p-5 card-shadow-lg sm:p-8"
           >
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex items-center gap-4">
@@ -359,21 +392,21 @@ export default function ServicesSection() {
               </a>
             </div>
 
-            <p className="mt-6 max-w-3xl text-base leading-relaxed text-ink/75">
+            <p className="mt-6 max-w-3xl break-words text-base leading-relaxed text-ink/75">
               {detail.description}
             </p>
 
             <h4 className="font-heading mt-8 text-sm font-semibold uppercase tracking-wider text-royal">
               {lang === "en" ? "What's included" : "Waa ku jira"}
             </h4>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-4 grid min-w-0 gap-3 sm:grid-cols-2">
               {detail.points.map((point) => (
                 <li key={point} className="flex items-start gap-3">
                   <CheckCircle2
                     className="mt-0.5 h-5 w-5 shrink-0 text-bright"
                     aria-hidden="true"
                   />
-                  <span className="text-sm leading-relaxed text-ink/80">
+                  <span className="min-w-0 break-words text-sm leading-relaxed text-ink/80">
                     {point}
                   </span>
                 </li>
