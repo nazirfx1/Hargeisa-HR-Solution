@@ -352,7 +352,7 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
 
       {kind === "seeker" && (
         <div className="mt-4">
-          <FieldShell label={t.contact.cv} htmlFor={`${kind}-cv`} error={errors.cv}>
+          <FieldShell label={t.contact.cvLabel} htmlFor={`${kind}-cv`} error={errors.cv}>
             <input
               ref={fileRef}
               id={`${kind}-cv`}
@@ -381,33 +381,31 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
                   setCvName(f.name);
                 }
               }}
-              className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 border-dashed px-4 py-3 text-left text-sm transition-all duration-300 ${
+              className={`flex h-12 w-full items-center gap-3 rounded-xl border border-dashed px-4 text-left text-sm transition-all duration-300 ${
                 dragOver
-                  ? "scale-[1.01] border-royal bg-royal/10 text-royal dark:border-cyan dark:bg-cyan/10 dark:text-cyan"
+                  ? "border-royal bg-royal/10 text-royal dark:border-cyan dark:bg-cyan/10 dark:text-cyan"
                   : errors.cv
                     ? "border-red-400/60 bg-red-50/40 text-red-600 dark:border-red-400/50 dark:bg-red-500/5 dark:text-red-300"
-                    : "border-ink/20 bg-white/60 text-ink/70 hover:border-royal/50 hover:bg-royal/5 dark:border-white/20 dark:bg-white/5 dark:text-ice/70 dark:hover:border-cyan/50 dark:hover:bg-cyan/10"
+                    : "border-ink/25 bg-white/70 text-ink/70 hover:border-royal/60 hover:bg-royal/5 dark:border-white/25 dark:bg-white/5 dark:text-ice/70 dark:hover:border-cyan/60 dark:hover:bg-cyan/10"
               }`}
             >
               <span
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
                   dragOver
                     ? "bg-royal text-white dark:bg-cyan dark:text-midnight"
                     : "bg-royal/10 text-royal dark:bg-cyan/15 dark:text-cyan"
                 }`}
               >
-                <UploadCloud className="h-4.5 w-4.5" aria-hidden="true" />
+                <UploadCloud className="h-4 w-4" aria-hidden="true" />
               </span>
-              <span className="min-w-0">
-                <span className="block truncate font-medium">
-                  {cvName || t.contact.cv}
+              <span className="min-w-0 flex-1 truncate font-medium">
+                {cvName || t.contact.cvAction}
+              </span>
+              {!cvName && (
+                <span className="hidden shrink-0 text-xs font-normal text-ink/45 dark:text-ice/50 sm:block">
+                  {t.contact.cvHint}
                 </span>
-                {!cvName && (
-                  <span className="block text-xs text-ink/45 dark:text-ice/50">
-                    PDF or DOCX · max 4 MB
-                  </span>
-                )}
-              </span>
+              )}
             </button>
           </FieldShell>
         </div>
