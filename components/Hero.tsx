@@ -67,12 +67,12 @@ export default function Hero() {
 
         {/* RIGHT — cinematic visual (full-bleed on mobile) */}
         <div className="relative -mx-4 w-[calc(100%+2rem)] sm:-mx-6 sm:w-[calc(100%+3rem)] lg:mx-0 lg:w-full">
-          {/* ambient glow behind the frame */}
+          {/* ambient glow behind the frame (desktop only — full-bleed on mobile) */}
           <div
             aria-hidden="true"
-            className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-[#0866E8]/20 via-[#02ABF9]/10 to-transparent blur-2xl"
+            className="absolute -inset-6 hidden rounded-[2.5rem] bg-gradient-to-br from-[#0866E8]/20 via-[#02ABF9]/10 to-transparent blur-2xl lg:block"
           />
-          <div className="reveal-img relative aspect-[16/9] overflow-hidden rounded-[1.75rem] border border-white/60 shadow-2xl shadow-[#071B49]/25 ring-1 ring-[#071B49]/5 lg:aspect-[16/9]">
+          <div className="reveal-img relative aspect-[4/3] overflow-hidden rounded-b-[2rem] shadow-2xl shadow-[#071B49]/25 ring-1 ring-[#071B49]/5 sm:aspect-[16/10] lg:aspect-[16/9] lg:rounded-[1.75rem]">
             {/* desktop visual */}
             <Image
               src="/images/hero-v2.webp"
@@ -89,7 +89,7 @@ export default function Hero() {
               width={1200}
               height={675}
               priority
-              className="h-full w-full object-cover lg:hidden"
+              className="h-full w-full object-cover object-[center_30%] lg:hidden"
             />
             {/* light cinematic grade — does not cover faces */}
             <div
@@ -99,6 +99,11 @@ export default function Hero() {
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#EAF4FF]/30 via-transparent to-transparent"
+            />
+            {/* mobile: melt top edge into hero bg + bottom edge into page */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F6FAFF] via-transparent to-white/70 lg:hidden"
             />
           </div>
         </div>
