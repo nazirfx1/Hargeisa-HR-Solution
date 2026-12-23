@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Users,
   Briefcase,
@@ -132,6 +132,21 @@ export default function ServicesSection() {
     site.services.find((s) => s.id === activeId) ?? site.services[0];
   const detail = DETAILS[active.id] ?? FALLBACK;
   const ActiveIcon = ICONS[active.icon] ?? Briefcase;
+  const mobileTabsRef = useRef<HTMLDivElement>(null);
+
+  // Keep the active pill centered in the mobile scroller.
+  useEffect(() => {
+    const el = mobileTabsRef.current?.querySelector<HTMLElement>(
+      `[data-service-tab="${activeId}"]`,
+    );
+    el?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }, [activeId]);
 
   return (
     <section id="services" className="relative bg-ice">
@@ -172,12 +187,54 @@ export default function ServicesSection() {
         </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8">
-          {/* Sidebar — horizontal scrollable tabs on mobile, vertical nav on desktop */}
+          {/* Mobile: modern pill scroller with edge fade */}
+          <div className="relative lg:hidden">
+            <div
+              ref={mobileTabsRef}
+              role="tablist"
+              aria-label={t.services.title}
+              className="flex gap-2 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {site.services.map((service) => {
+                const Icon = ICONS[service.icon] ?? Briefcase;
+                const isActive = service.id === activeId;
+                return (
+                  <button
+                    key={service.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls="service-detail-panel"
+                    data-service-tab={service.id}
+                    onClick={() => setActiveId(service.id)}
+                    className={`flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition ${
+                      isActive
+                        ? "brand-gradient border-transparent text-white shadow-lg shadow-royal/25"
+                        : "border-ink/10 bg-white text-ink/75 hover:border-royal/40 hover:text-royal"
+                    }`}
+                  >
+                    <Icon
+                      className={`h-4 w-4 ${isActive ? "text-white" : "text-royal"}`}
+                      aria-hidden="true"
+                    />
+                    {service.title}
+                  </button>
+                );
+              })}
+            </div>
+            {/* scroll hint fade */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-ice to-transparent"
+            />
+          </div>
+
+          {/* Desktop: vertical sidebar */}
           <div
             role="tablist"
             aria-label={t.services.title}
-            aria-orientation="horizontal"
-            className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:thin] lg:flex-col lg:overflow-visible lg:pb-0"
+            aria-orientation="vertical"
+            className="hidden lg:flex lg:flex-col lg:gap-2"
           >
             {site.services.map((service) => {
               const Icon = ICONS[service.icon] ?? Briefcase;
@@ -190,7 +247,7 @@ export default function ServicesSection() {
                   aria-selected={isActive}
                   aria-controls="service-detail-panel"
                   onClick={() => setActiveId(service.id)}
-                  className={`group flex min-h-[52px] w-auto shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-left transition lg:w-full ${
+                  className={`group flex min-h-[52px] w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition ${
                     isActive
                       ? "border-royal/30 bg-white card-shadow-lg"
                       : "border-ink/10 bg-white/60 hover:border-royal/30 hover:bg-white"
@@ -216,8 +273,10 @@ export default function ServicesSection() {
                     )}
                   </span>
                   <ChevronRight
-                    className={`ml-auto hidden h-4 w-4 shrink-0 text-royal transition-transform lg:block ${
-                      isActive ? "translate-x-0.5" : "-translate-x-1 opacity-0 group-hover:opacity-100"
+                    className={`ml-auto h-4 w-4 shrink-0 text-royal transition-all ${
+                      isActive
+                        ? "translate-x-0 opacity-100"
+                        : "-translate-x-1 opacity-0 group-hover:opacity-100"
                     }`}
                     aria-hidden="true"
                   />

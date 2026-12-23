@@ -43,7 +43,8 @@ export default function IndustriesSection() {
           </p>
         </div>
 
-        <ul className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:thin] sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
+        <div className="relative mt-12">
+          <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
           {site.industries.map((industry, i) => {
             const meta = INDUSTRY_META[i] ?? FALLBACK;
             const Icon = meta.icon;
@@ -64,7 +65,13 @@ export default function IndustriesSection() {
               </li>
             );
           })}
-        </ul>
+          </ul>
+          {/* scroll hint fade — mobile only */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white to-transparent sm:hidden"
+          />
+        </div>
       </div>
     </section>
   );
