@@ -265,6 +265,49 @@ body {
   }
 }
 
+/* Animated section sub-divider — traveling gradient beam + center diamond */
+.divider-beam {
+  animation: divider-sweep 4.5s ease-in-out infinite;
+}
+
+.divider-beam-slow {
+  animation: divider-sweep-wide 7s ease-in-out infinite reverse;
+}
+
+@keyframes divider-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+@keyframes divider-sweep-wide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(440%);
+  }
+}
+
+.divider-diamond {
+  animation: divider-pulse 3s ease-in-out infinite;
+}
+
+@keyframes divider-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 12px rgba(2, 171, 249, 0.55);
+  }
+  50% {
+    transform: scale(1.35);
+    box-shadow: 0 0 22px rgba(2, 171, 249, 0.85);
+  }
+}
+
 /* One-shot heading reveal on scroll entry */
 .reveal-once {
   opacity: 0;
@@ -413,6 +456,9 @@ body {
   .reveal-once,
   .partner-track,
   .animate-float-soft,
+  .divider-beam,
+  .divider-beam-slow,
+  .divider-diamond,
   .timeline-draw,
   .timeline-traveler::before,
   .timeline-traveler::after {
