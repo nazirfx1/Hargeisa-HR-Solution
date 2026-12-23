@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Mail, Phone } from "lucide-react";
 import { site } from "@/content/site";
@@ -299,13 +299,16 @@ export default function ContactSection() {
     return () => window.removeEventListener("hhr:quiz", read);
   }, []);
 
-  // Switch to the seeker tab and focus its first field once mounted.
-  const goToSeeker = () => {
-    setTab("seeker");
+  // Switch to a tab and focus its first field once mounted.
+  const goToTab = useCallback((target: Tab) => {
+    setTab(target);
     window.setTimeout(() => {
-      document.getElementById("seeker-name")?.focus({ preventScroll: true });
+      document
+        .getElementById(`${target}-name`)
+        ?.focus({ preventScroll: true });
     }, 350);
-  };
+  }, []);
+  const goToSeeker = useCallback(() => goToTab("seeker"), [goToTab]);
 
   useEffect(() => {
     const readApply = () => {
@@ -319,14 +322,17 @@ export default function ContactSection() {
       readApply();
       goToSeeker();
     };
+    const activateEmployer = () => goToTab("employer");
     queueMicrotask(readApply);
     window.addEventListener("hhr:apply", activate);
     window.addEventListener("hhr:seeker", activate);
+    window.addEventListener("hhr:employer", activateEmployer);
     return () => {
       window.removeEventListener("hhr:apply", activate);
       window.removeEventListener("hhr:seeker", activate);
+      window.removeEventListener("hhr:employer", activateEmployer);
     };
-  }, []);
+  }, [goToTab, goToSeeker]);
 
   const waUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage)}`;
 
