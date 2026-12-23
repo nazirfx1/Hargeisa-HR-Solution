@@ -72,7 +72,7 @@ export default function Hero() {
             aria-hidden="true"
             className="absolute -inset-6 hidden rounded-[2.5rem] bg-gradient-to-br from-[#0866E8]/20 via-[#02ABF9]/10 to-transparent blur-2xl lg:block"
           />
-          <div className="reveal-img relative aspect-[16/9] overflow-hidden rounded-b-[2rem] shadow-2xl shadow-[#071B49]/25 ring-1 ring-[#071B49]/5 lg:rounded-[1.75rem]">
+          <div className="reveal-img relative aspect-[2/1] overflow-hidden rounded-b-[2rem] shadow-2xl shadow-[#071B49]/25 ring-1 ring-[#071B49]/5 sm:aspect-[16/9] lg:aspect-[16/9] lg:rounded-[1.75rem]">
             {/* desktop visual */}
             <Image
               src="/images/hero-v2.webp"
@@ -89,7 +89,7 @@ export default function Hero() {
               width={1200}
               height={675}
               priority
-              className="h-full w-full object-cover object-[center_30%] lg:hidden"
+              className="h-full w-full object-cover object-center lg:hidden"
             />
             {/* light cinematic grade — does not cover faces */}
             <div
