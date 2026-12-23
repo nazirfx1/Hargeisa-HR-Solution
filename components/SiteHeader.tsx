@@ -156,7 +156,7 @@ export default function SiteHeader() {
             <a
               href="#contact"
               onClick={() => setOpen(false)}
-              className="flex min-h-11 flex-1 items-center justify-center rounded-xl bg-royal px-3 text-[13px] font-semibold text-white shadow-lg shadow-royal/30 transition active:bg-bright"
+              className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-royal px-3 text-[13px] font-semibold text-white shadow-lg shadow-royal/30 transition active:bg-bright"
             >
               {t.contact.title}
             </a>
@@ -166,7 +166,7 @@ export default function SiteHeader() {
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               aria-label="WhatsApp"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-lg shadow-[#25D366]/40 transition active:scale-95"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-lg shadow-[#25D366]/40 transition active:scale-95"
             >
               <WhatsAppIcon className="h-[18px] w-[18px]" />
             </a>
@@ -175,7 +175,7 @@ export default function SiteHeader() {
             <button
               type="button"
               onClick={() => setLang(lang === "en" ? "so" : "en")}
-              className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 font-semibold text-ice transition active:border-cyan active:text-cyan"
+              className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-semibold text-ice transition active:border-cyan active:text-cyan"
               aria-label={t.a11y.langToggle}
             >
               {lang === "en" ? "SO" : "EN"}
@@ -232,21 +232,21 @@ export default function SiteHeader() {
             <button
               type="button"
               onClick={() => setLang(lang === "en" ? "so" : "en")}
-              className="rounded-lg border border-ink/15 bg-white px-3 py-1.5 text-sm font-semibold text-ink transition hover:border-royal hover:text-royal"
+              className="rounded-full border border-ink/15 bg-white px-3 py-1.5 text-sm font-semibold text-ink transition hover:border-royal hover:text-royal"
               aria-label={t.a11y.langToggle}
             >
               {lang === "en" ? "SO" : "EN"}
             </button>
             <a
               href="#contact"
-              className="hidden rounded-xl bg-royal px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-royal/25 transition hover:bg-bright sm:inline-block"
+              className="hidden rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-royal/25 transition hover:bg-bright sm:inline-block"
             >
               {lang === "en" ? "Get in touch" : "La xiriir"}
             </a>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-ink/15 bg-white text-ink transition hover:border-royal lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition hover:border-royal lg:hidden"
               aria-label={open ? t.a11y.menuClose : t.a11y.menuOpen}
               aria-expanded={open}
             >

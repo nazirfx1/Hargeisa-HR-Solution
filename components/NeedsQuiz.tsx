@@ -129,7 +129,7 @@ export default function NeedsQuiz() {
               <button
                 type="button"
                 onClick={start}
-                className="mt-6 inline-flex min-h-12 items-center rounded-xl bg-royal px-8 font-semibold text-white transition hover:bg-bright"
+                className="mt-6 inline-flex min-h-12 items-center rounded-full bg-royal px-8 font-semibold text-white transition hover:bg-bright"
               >
                 {t.quiz.start}
               </button>
@@ -174,7 +174,7 @@ export default function NeedsQuiz() {
                     key={i}
                     type="button"
                     onClick={() => choose(i)}
-                    className={`min-h-12 rounded-xl border px-4 py-3 text-left text-sm font-medium transition sm:text-base ${
+                    className={`min-h-12 rounded-full border px-4 py-3 text-left text-sm font-medium transition sm:text-base ${
                       answers[index] === i
                         ? "border-royal bg-royal/10 text-royal dark:bg-royal/20"
                         : "border-royal/15 bg-white text-ink hover:border-royal/50 dark:border-white/10 dark:bg-midnight/40 dark:text-ice"
@@ -190,7 +190,7 @@ export default function NeedsQuiz() {
                   type="button"
                   onClick={back}
                   disabled={index === 0}
-                  className="inline-flex min-h-11 items-center rounded-lg border border-royal/30 px-5 font-semibold text-royal transition hover:bg-royal/10 disabled:opacity-40 dark:text-cyan"
+                  className="inline-flex min-h-11 items-center rounded-full border border-royal/30 px-5 font-semibold text-royal transition hover:bg-royal/10 disabled:opacity-40 dark:text-cyan"
                 >
                   {t.quiz.back}
                 </button>
@@ -232,14 +232,14 @@ export default function NeedsQuiz() {
                 <button
                   type="button"
                   onClick={sendToContact}
-                  className="inline-flex min-h-12 items-center rounded-xl bg-royal px-6 font-semibold text-white transition hover:bg-bright"
+                  className="inline-flex min-h-12 items-center rounded-full bg-royal px-6 font-semibold text-white transition hover:bg-bright"
                 >
                   {t.quiz.contactCta}
                 </button>
                 <button
                   type="button"
                   onClick={start}
-                  className="inline-flex min-h-12 items-center rounded-lg border border-royal/30 px-6 font-semibold text-royal transition hover:bg-royal/10 dark:text-cyan"
+                  className="inline-flex min-h-12 items-center rounded-full border border-royal/30 px-6 font-semibold text-royal transition hover:bg-royal/10 dark:text-cyan"
                 >
                   {t.quiz.restart}
                 </button>

@@ -40,7 +40,7 @@ function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-ink/20 px-5 font-semibold text-ink transition hover:border-royal hover:text-royal dark:border-white/25 dark:text-white dark:hover:border-cyan dark:hover:text-cyan"
+          className="mt-4 inline-flex min-h-11 items-center rounded-full border border-ink/20 px-5 font-semibold text-ink transition hover:border-royal hover:text-royal dark:border-white/25 dark:text-white dark:hover:border-cyan dark:hover:text-cyan"
         >
           OK
         </button>
@@ -204,7 +204,7 @@ function EnquiryForm({ kind, quizJson }: EnquiryFormProps) {
             name="cv"
             type="file"
             accept=".pdf,.docx"
-            className="mt-1.5 w-full text-sm text-ink/70 file:mr-4 file:rounded-lg file:border-0 file:bg-royal file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white dark:text-ice/80"
+            className="mt-1.5 w-full text-sm text-ink/70 file:mr-4 file:rounded-full file:border-0 file:bg-royal file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white dark:text-ice/80"
           />
         </div>
       )}

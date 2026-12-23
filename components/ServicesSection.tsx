@@ -332,7 +332,7 @@ export default function ServicesSection() {
                   </ul>
                   <a
                     href="#contact"
-                    className="mt-5 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-royal px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-royal/25 transition hover:bg-bright"
+                    className="mt-5 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-royal/25 transition hover:bg-bright"
                   >
                     <MessageSquareText className="h-4 w-4" aria-hidden="true" />
                     {lang === "en" ? "Discuss this service" : "La hadal Adeeggan"}
@@ -416,7 +416,7 @@ export default function ServicesSection() {
                   aria-selected={isActive}
                   aria-controls="service-detail-panel"
                   onClick={() => setActiveIndex(i)}
-                  className={`group flex min-h-[52px] w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition ${
+                  className={`group flex min-h-[52px] w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition ${
                     isActive
                       ? "border-royal/30 bg-white card-shadow-lg"
                       : "border-ink/10 bg-white/60 hover:border-royal/30 hover:bg-white"
@@ -468,7 +468,7 @@ export default function ServicesSection() {
               </div>
               <a
                 href="#contact"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-royal px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-royal/25 transition hover:bg-bright"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-royal/25 transition hover:bg-bright"
               >
                 <MessageSquareText className="h-4 w-4" aria-hidden="true" />
                 {lang === "en" ? "Discuss this service" : "La hadal Adeeggan"}

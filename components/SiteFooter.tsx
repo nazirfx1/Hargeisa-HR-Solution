@@ -101,13 +101,13 @@ function DesktopFooter() {
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <a
                 href="#contact"
-                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-royal px-6 text-sm font-semibold text-white shadow-lg shadow-royal/30 transition hover:bg-bright"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-royal px-6 text-sm font-semibold text-white shadow-lg shadow-royal/30 transition hover:bg-bright"
               >
                 {t.footer.ctaHire}
               </a>
               <a
                 href="#jobs"
-                className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/25 px-6 text-sm font-semibold text-white transition hover:border-cyan hover:text-cyan"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition hover:border-cyan hover:text-cyan"
               >
                 {t.footer.ctaJobs}
               </a>
@@ -340,7 +340,7 @@ function MobileFooter() {
         <div className="mt-6 grid grid-cols-3 gap-2.5">
           <a
             href={site.contact.phoneHref}
-            className="flex min-h-14 flex-col items-center justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/5 text-ice/80 transition active:border-cyan active:text-cyan"
+            className="flex min-h-14 flex-col items-center justify-center gap-1.5 rounded-full border border-white/10 bg-white/5 text-ice/80 transition active:border-cyan active:text-cyan"
           >
             <Phone className="h-5 w-5 text-cyan" aria-hidden="true" />
             <span className="text-[11px] font-semibold">{t.nav.contact}</span>
@@ -349,14 +349,14 @@ function MobileFooter() {
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-14 flex-col items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-lg shadow-[#25D366]/30 transition active:brightness-90"
+            className="flex min-h-14 flex-col items-center justify-center gap-1.5 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-lg shadow-[#25D366]/30 transition active:brightness-90"
           >
             <WhatsAppIcon className="h-5 w-5" />
             <span className="text-[11px] font-semibold">WhatsApp</span>
           </a>
           <a
             href={`mailto:${site.contact.email}`}
-            className="flex min-h-14 flex-col items-center justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/5 text-ice/80 transition active:border-cyan active:text-cyan"
+            className="flex min-h-14 flex-col items-center justify-center gap-1.5 rounded-full border border-white/10 bg-white/5 text-ice/80 transition active:border-cyan active:text-cyan"
           >
             <Mail className="h-5 w-5 text-cyan" aria-hidden="true" />
             <span className="text-[11px] font-semibold">Email</span>
@@ -367,13 +367,13 @@ function MobileFooter() {
         <div className="mt-4 grid grid-cols-2 gap-2.5">
           <a
             href="#contact"
-            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-royal px-4 text-sm font-semibold text-white transition active:bg-bright"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-royal px-4 text-sm font-semibold text-white transition active:bg-bright"
           >
             {t.footer.ctaHire}
           </a>
           <a
             href="#jobs"
-            className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/25 px-4 text-sm font-semibold text-white transition active:border-cyan active:text-cyan"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 px-4 text-sm font-semibold text-white transition active:border-cyan active:text-cyan"
           >
             {t.footer.ctaJobs}
           </a>
@@ -444,7 +444,7 @@ function MobileFooter() {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="group mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 text-sm font-semibold text-ice/80 transition active:border-cyan active:text-cyan"
+            className="group mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 text-sm font-semibold text-ice/80 transition active:border-cyan active:text-cyan"
           >
             {t.footer.backToTop}
             <ArrowUp

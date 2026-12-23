@@ -141,7 +141,7 @@ export default function OpenRoles() {
               </p>
               <a
                 href="#contact"
-                className="mt-7 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-royal px-7 py-3 font-semibold text-white shadow-md shadow-royal/25 transition hover:-translate-y-0.5 hover:bg-bright"
+                className="mt-7 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-royal px-7 py-3 font-semibold text-white shadow-md shadow-royal/25 transition hover:-translate-y-0.5 hover:bg-bright"
               >
                 {t.jobs.emptyCta}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -282,7 +282,7 @@ export default function OpenRoles() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-royal px-5 py-2 text-sm font-semibold text-white transition hover:bg-bright"
+                  className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-royal px-5 py-2 text-sm font-semibold text-white transition hover:bg-bright"
                 >
                   {t.jobs.clearFilters}
                 </button>
@@ -377,7 +377,7 @@ export default function OpenRoles() {
                                 )}
                                 <a
                                   href="#contact"
-                                  className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-royal px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-royal/25 transition hover:bg-bright"
+                                  className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-royal px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-royal/25 transition hover:bg-bright"
                                 >
                                   {t.jobs.apply}
                                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

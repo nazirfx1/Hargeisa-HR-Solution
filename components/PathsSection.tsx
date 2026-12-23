@@ -56,7 +56,7 @@ export default function PathsSection() {
               </p>
               <a
                 href={path === "employer" ? "#contact" : "#jobs"}
-                className="mt-6 inline-flex min-h-12 items-center rounded-xl bg-royal px-6 font-semibold text-white transition hover:bg-bright"
+                className="mt-6 inline-flex min-h-12 items-center rounded-full bg-royal px-6 font-semibold text-white transition hover:bg-bright"
               >
                 {path === "employer" ? t.paths.employerCta : t.paths.seekerCta}
               </a>
