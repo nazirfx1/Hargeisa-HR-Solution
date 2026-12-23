@@ -96,13 +96,13 @@ export default function SiteHeader() {
             href="#top"
             aria-label={site.name}
             onClick={() => setOpen(false)}
-            className="inline-block rounded-lg bg-white/95 px-2.5 py-1.5"
+            className="inline-block"
           >
             <Image
-              src="/brand/logo.png"
+              src="/brand/logo-mobile.png"
               alt={site.name}
-              width={2172}
-              height={724}
+              width={1536}
+              height={1024}
               className="h-7 w-auto"
             />
           </Link>

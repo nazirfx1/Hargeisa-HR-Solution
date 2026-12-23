@@ -314,15 +314,13 @@ function MobileFooter() {
       <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6">
         {/* Brand */}
         <div className="flex items-center gap-4">
-          <div className="inline-block shrink-0 rounded-xl bg-white/95 px-3 py-2">
-            <Image
-              src="/brand/logo.png"
-              alt={site.name}
-              width={1200}
-              height={400}
-              className="h-9 w-auto"
-            />
-          </div>
+          <Image
+            src="/brand/logo-mobile.png"
+            alt={site.name}
+            width={1536}
+            height={1024}
+            className="h-9 w-auto shrink-0"
+          />
           <div className="min-w-0">
             {site.headquarters && (
               <p className="flex items-center gap-1.5 text-xs text-ice/60">
