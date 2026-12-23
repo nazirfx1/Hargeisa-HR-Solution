@@ -46,6 +46,12 @@ const en = {
     title: "Industries we serve",
     subtitle: "Deep experience across Hargeisa's growing sectors.",
   },
+  partners: {
+    title: "Our partners",
+    subtitle: "Organisations we collaborate with across Hargeisa.",
+    pause: "Pause partners slider",
+    play: "Play partners slider",
+  },
   process: {
     title: "How we work",
     subtitle: "A clear, proven process from first call to long-term success.",
@@ -197,6 +203,12 @@ const so: typeof en = {
   industries: {
     title: "Warshadaha aanu u adeegno",
     subtitle: "Khibrad qoto dheeri ah oo ku salaysan sectors-ka koraya ee Hargeysa.",
+  },
+  partners: {
+    title: "Shuraako-dayada",
+    subtitle: "Ururro aan la shaqayna Hargeysa.",
+    pause: "Jooji slider-ka shuraakada",
+    play: "Sii wad slider-ka shuraakada",
   },
   process: {
     title: "Sida aan u shaqayno",

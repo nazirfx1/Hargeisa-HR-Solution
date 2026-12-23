@@ -22,6 +22,12 @@
   --background: #ffffff;
   --foreground: #0b1533;
   --surface-alt: #eef5ff;
+
+  /* Our Partners — shared card sizing (see content/partners.ts) */
+  --partner-card-w: clamp(180px, 56vw, 260px);
+  --partner-card-h: 160px;
+  --partner-logo-w: 75%;
+  --partner-logo-h: 72px;
 }
 
 html {
@@ -152,6 +158,79 @@ body {
     }
   }
 
+}
+
+/* Partners slider — seamless right-to-left loop (track = 4 identical groups,
+   animated -25% per cycle). Drag offset is applied via the `translate`
+   property so it composes with the animated `transform`. */
+.partner-track {
+  animation: partner-scroll 36s linear infinite;
+  will-change: transform;
+}
+
+.partner-slider:hover .partner-track,
+.partner-slider:focus-within .partner-track,
+.partner-slider.is-paused .partner-track,
+.partner-slider.is-offscreen .partner-track,
+.partner-slider.is-dragging .partner-track {
+  animation-play-state: paused;
+}
+
+@keyframes partner-scroll {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+.partner-card {
+  transform: scale(var(--s, 1));
+  transition:
+    translate 0.25s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.partner-card:hover,
+.partner-card:focus-visible {
+  translate: 0 -4px;
+}
+
+.partner-card--center {
+  border-color: rgb(2 171 249 / 0.45);
+  box-shadow:
+    0 0 0 1px rgb(2 171 249 / 0.25),
+    0 14px 34px -12px rgb(2 171 249 / 0.4);
+}
+
+/* Brand wave draws along the card's bottom edge on hover/focus */
+.partner-wave path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.7s ease;
+}
+
+.partner-card:hover .partner-wave path,
+.partner-card:focus-visible .partner-wave path {
+  stroke-dashoffset: 0;
+}
+
+.partner-card:hover .partner-wave path:last-child,
+.partner-card:focus-visible .partner-wave path:last-child {
+  transition-delay: 0.15s;
+}
+
+/* One-shot heading reveal on scroll entry */
+.reveal-once {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.reveal-once.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 @keyframes float-soft {
@@ -285,6 +364,8 @@ body {
   .scroll-progress,
   .reveal-img,
   .reveal-zoom,
+  .reveal-once,
+  .partner-track,
   .animate-float-soft,
   .timeline-draw,
   .timeline-traveler::before,
@@ -300,6 +381,14 @@ body {
   .reveal-zoom {
     clip-path: none;
     transform: none;
+  }
+  .reveal-once {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .partner-track {
+    animation: none;
   }
   .animate-float-soft {
     transform: none;

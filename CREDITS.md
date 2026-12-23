@@ -27,3 +27,19 @@ All image assets used by this site.
 Both photos were downloaded from `images.pexels.com` and converted to
 WebP (quality 80, max width 1600px). `about.webp` is an aerial view of
 Hargeisa, Somaliland.
+
+## Partner logos (official assets from each organisation's own website)
+
+Fetched 2026-12-23. Logos are used unmodified (no redraw, recolor, or
+upscaling); only file format/size as published by the source.
+
+| File | Organisation | Source URL | Format / size | License |
+| --- | --- | --- | --- | --- |
+| `public/partners/premier-bank.png` | Premier Bank (Somaliland/Somalia) — https://www.premierbank.so | https://www.premierbank.so/wp-content/uploads/2020/07/logo.png | PNG, 118×71, transparent | © Premier Bank — used with permission as a listed partner |
+| `public/partners/ibs-bank.png` | IBS Bank — https://ibsbank.so | https://ibsbank.so/wp-content/uploads/2025/01/cropped-ibsbg.png | PNG, 2058×554, transparent | © IBS Bank — used with permission as a listed partner |
+| `public/partners/amal-bank.png` | Amal Bank — https://amalbankso.so | https://amalbankso.so/wp-content/uploads/2017/06/site-logo.png | PNG, 316×37, transparent | © Amal Bank — used with permission as a listed partner |
+| `public/partners/sonyo.jpg` | SONYO — Somaliland National Youth Organization — https://www.sonyo.org | https://sonyo.org/wp-content/uploads/2021/05/SONYO-LAST-1-e1621789789145.jpg | JPEG, 320×116, white background | © SONYO — used with permission as a listed partner |
+
+> Note: `women-of-distinction-forum` has no confirmed official source;
+> it renders as a text card until a logo file is provided (see
+> `content/partners.ts`).

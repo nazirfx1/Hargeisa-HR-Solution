@@ -2,6 +2,7 @@ import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
 import PathsSection from "@/components/PathsSection";
 import ServicesSection from "@/components/ServicesSection";
+import PartnersSection from "@/components/PartnersSection";
 import IndustriesSection from "@/components/IndustriesSection";
 import HowWeWork from "@/components/HowWeWork";
 import NeedsQuiz from "@/components/NeedsQuiz";
@@ -21,6 +22,7 @@ export default function Home() {
         <Hero />
         <PathsSection />
         <ServicesSection />
+        <PartnersSection />
         <IndustriesSection />
         <HowWeWork />
         <NeedsQuiz />
