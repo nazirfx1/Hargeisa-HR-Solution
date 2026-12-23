@@ -72,7 +72,7 @@ export default function Hero() {
             aria-hidden="true"
             className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-[#0866E8]/20 via-[#02ABF9]/10 to-transparent blur-2xl"
           />
-          <div className="reveal-img relative overflow-hidden rounded-[1.75rem] border border-white/60 shadow-2xl shadow-[#071B49]/25 ring-1 ring-[#071B49]/5">
+          <div className="reveal-img relative aspect-[900/639] overflow-hidden rounded-[1.75rem] border border-white/60 shadow-2xl shadow-[#071B49]/25 ring-1 ring-[#071B49]/5 lg:aspect-[16/9]">
             {/* desktop visual */}
             <Image
               src="/images/hero-v2.webp"
