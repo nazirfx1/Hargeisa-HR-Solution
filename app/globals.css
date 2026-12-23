@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #001054;
+  --color-navy: #011f71;
+  --color-royal: #005bd8;
+  --color-bright: #0088fb;
+  --color-cyan: #02abf9;
+  --color-ice: #eef5ff;
+  --color-ink: #0b1533;
+
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-wave-draw: wave-draw 2.4s ease-out forwards;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0b1533;
+  --surface-alt: #eef5ff;
+}
+
+.dark {
+  --background: #001054;
+  --foreground: #eef5ff;
+  --surface-alt: #011f71;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Brand gradient: midnight -> royal -> cyan, echoing the logo wave */
+.brand-gradient {
+  background-image: linear-gradient(120deg, #001054 0%, #005bd8 55%, #02abf9 100%);
+}
+
+.brand-gradient-text {
+  background-image: linear-gradient(100deg, #0088fb 0%, #02abf9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Signature double wave — draws on scroll */
+.wave-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+@supports (animation-timeline: view()) {
+  .wave-path {
+    animation: wave-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 60%;
+  }
+
+  @keyframes wave-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+.wave-path-static .wave-path {
+  stroke-dashoffset: 0;
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  z-index: 60;
+  transform-origin: left;
+  background: linear-gradient(90deg, #005bd8, #02abf9);
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* Image reveal on scroll */
+@supports (animation-timeline: view()) {
+  .reveal-img {
+    clip-path: inset(0 100% 0 0);
+    animation: reveal-img linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+
+  @keyframes reveal-img {
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+}
+
+/* Wave-shaped section wipe */
+.wave-wipe {
+  display: block;
+  width: 100%;
+  height: clamp(48px, 8vw, 96px);
+  color: var(--color-royal);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wave-path,
+  .scroll-progress,
+  .reveal-img {
+    animation: none !important;
+  }
+  .wave-path {
+    stroke-dashoffset: 0;
+  }
+  .reveal-img {
+    clip-path: none;
+  }
+  .scroll-progress {
+    transform: scaleX(1);
+  }
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid #0088fb;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* FAQ / accordion transitions */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
