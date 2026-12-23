@@ -136,7 +136,15 @@ const en = {
   footer: {
     tagline: "HR solutions for Hargeisa and beyond.",
     quickLinks: "Quick links",
+    servicesTitle: "Our services",
     contactTitle: "Contact",
+    followUs: "Follow us",
+    backToTop: "Back to top",
+    ctaTitle: "Ready to build your dream team?",
+    ctaBody:
+      "Tell us about your hiring goals — or browse open roles and send your CV today.",
+    ctaHire: "Hire talent",
+    ctaJobs: "Find a job",
     privacy:
       "© 2025 Hargeisa HR Solution. All rights reserved. We respect your privacy — your details are used only to respond to your enquiry.",
   },
@@ -280,7 +288,15 @@ const so: typeof en = {
   footer: {
     tagline: "Xalado HR ee Hargeysa iyo ka baxsan.",
     quickLinks: "Xiriirro dheereeya",
+    servicesTitle: "Adeegyada",
     contactTitle: "Xiriir",
+    followUs: "Nala soco",
+    backToTop: "Kor u noqo",
+    ctaTitle: "Diyaar ma u noqotay inaad dhisato jilashaadaada xigmadda?",
+    ctaBody:
+      "Noo sheeg yoolalkaaga shaqo qabista — ama eeg xaruntooda furan oo noo soo dir CV-gii maanta.",
+    ctaHire: "Shaqo u qab",
+    ctaJobs: "Shaqo raadi",
     privacy:
       "© 2025 Hargeisa HR Solution. Dhammaan xuquuqda way xiran tahay. Waxaan qiimeynaa asturnaantaada — faahfaahintaada waa la adeegsadaa oo keliya si loo jawaabo weydiintaada.",
   },

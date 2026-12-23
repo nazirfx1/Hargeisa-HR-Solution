@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Users,
   Briefcase,
@@ -146,6 +146,24 @@ export default function ServicesSection() {
   const prefersReduced = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Pause auto-slide for a short idle period (interaction).
+  const pauseAuto = useCallback(() => {
+    pausedRef.current = true;
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+    resumeTimer.current = setTimeout(() => {
+      pausedRef.current = false;
+    }, 3500);
+  }, []);
+
+  // Hold pause while hovering; release on leave.
+  const holdAuto = useCallback(() => {
+    pausedRef.current = true;
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+  }, []);
+  const releaseAuto = useCallback(() => {
+    pausedRef.current = false;
+  }, []);
+
   const slideTo = (index: number, smooth = true) => {
     const el = carouselRef.current;
     if (!el) return;
@@ -163,14 +181,6 @@ export default function ServicesSection() {
     if (!el) return;
 
     const mq = window.matchMedia("(max-width: 1023.98px)");
-
-    const pause = () => {
-      pausedRef.current = true;
-      if (resumeTimer.current) clearTimeout(resumeTimer.current);
-      resumeTimer.current = setTimeout(() => {
-        pausedRef.current = false;
-      }, 3500);
-    };
 
     const syncIndex = () => {
       if (!mq.matches) return;
@@ -209,25 +219,33 @@ export default function ServicesSection() {
 
     const timer = setInterval(step, SLIDE_MS);
     el.addEventListener("scroll", onScroll, { passive: true });
-    el.addEventListener("pointerdown", pause);
-    el.addEventListener("touchmove", pause, { passive: true });
-    el.addEventListener("wheel", pause, { passive: true });
+    el.addEventListener("pointerdown", pauseAuto);
+    el.addEventListener("touchmove", pauseAuto, { passive: true });
+    el.addEventListener("wheel", pauseAuto, { passive: true });
+    el.addEventListener("mouseenter", holdAuto);
+    el.addEventListener("mouseleave", releaseAuto);
 
     return () => {
       clearInterval(timer);
       if (raf) cancelAnimationFrame(raf);
       if (resumeTimer.current) clearTimeout(resumeTimer.current);
       el.removeEventListener("scroll", onScroll);
-      el.removeEventListener("pointerdown", pause);
-      el.removeEventListener("touchmove", pause);
-      el.removeEventListener("wheel", pause);
+      el.removeEventListener("pointerdown", pauseAuto);
+      el.removeEventListener("touchmove", pauseAuto);
+      el.removeEventListener("wheel", pauseAuto);
+      el.removeEventListener("mouseenter", holdAuto);
+      el.removeEventListener("mouseleave", releaseAuto);
     };
-  }, []);
+  }, [pauseAuto, holdAuto, releaseAuto]);
 
-  const goPrev = () =>
+  const goPrev = () => {
+    pauseAuto();
     slideTo((activeIndex - 1 + site.services.length) % site.services.length);
-  const goNext = () =>
+  };
+  const goNext = () => {
+    pauseAuto();
     slideTo((activeIndex + 1) % site.services.length);
+  };
 
   return (
     <section id="services" className="relative overflow-x-clip bg-ice">
@@ -290,9 +308,6 @@ export default function ServicesSection() {
                   <div className="flex items-start justify-between gap-3">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-royal/10 text-royal">
                       <Icon className="h-6 w-6" aria-hidden="true" />
-                    </span>
-                    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-medium text-amber-800">
-                      {service.status}
                     </span>
                   </div>
                   <h3 className="font-heading mt-4 text-lg font-bold text-ink">
@@ -368,7 +383,10 @@ export default function ServicesSection() {
                 role="tab"
                 aria-selected={i === activeIndex}
                 aria-label={service.title}
-                onClick={() => slideTo(i)}
+                onClick={() => {
+                  pauseAuto();
+                  slideTo(i);
+                }}
                 className={`h-2.5 rounded-full transition-all duration-300 ${
                   i === activeIndex
                     ? "w-7 bg-royal"
@@ -417,11 +435,6 @@ export default function ServicesSection() {
                     <span className="block truncate font-heading text-sm font-semibold text-ink">
                       {service.title}
                     </span>
-                    {isActive && (
-                      <span className="mt-0.5 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-800">
-                        {service.status}
-                      </span>
-                    )}
                   </span>
                   <ChevronRight
                     className={`ml-auto h-4 w-4 shrink-0 text-royal transition-all ${
@@ -451,9 +464,6 @@ export default function ServicesSection() {
                   <h3 className="font-heading text-xl font-bold text-ink sm:text-2xl">
                     {active.title}
                   </h3>
-                  <span className="mt-1 inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-medium text-amber-800">
-                    {active.status}
-                  </span>
                 </div>
               </div>
               <a
