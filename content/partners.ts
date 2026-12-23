@@ -42,10 +42,9 @@ export const partners: Partner[] = [
     url: "https://www.sonyo.org",
   },
   {
-    // TODO: no official logo source confirmed — provide file to use /partners/
     name: "Somaliland Women of Distinction Forum",
-    logo: null,
-    alt: "Somaliland Women of Distinction Forum",
+    logo: "/partners/women-of-distinction.png",
+    alt: "Somaliland Women of Distinction Forum logo",
     url: null,
   },
 ];

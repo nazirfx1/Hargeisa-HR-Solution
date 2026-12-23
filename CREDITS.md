@@ -22,7 +22,7 @@ All image assets used by this site.
 | File | Source page | Author | License |
 | --- | --- | --- | --- |
 | `public/images/hero.webp` | https://www.pexels.com/photo/diverse-team-in-business-meeting-at-lagos-office-30677714/ | Ninthgrid (via Pexels) | [Pexels License](https://www.pexels.com/license/) — free to use, no attribution required |
-| `public/images/about.webp` | https://www.pexels.com/photo/aerial-view-of-hargeisa-cityscape-in-somaliland-41488466/ | Eng khadar Eid (via Pexels) | [Pexels License](https://www.pexels.com/license/) — free to use, no attribution required |
+| `public/images/about.webp` | `about.png` (project root, supplied by client) | Client | Client-owned |
 
 Both photos were downloaded from `images.pexels.com` and converted to
 WebP (quality 80, max width 1600px). `about.webp` is an aerial view of
@@ -39,7 +39,7 @@ upscaling); only file format/size as published by the source.
 | `public/partners/ibs-bank.png` | IBS Bank — https://ibsbank.so | https://ibsbank.so/wp-content/uploads/2025/01/cropped-ibsbg.png | PNG, 2058×554, transparent | © IBS Bank — used with permission as a listed partner |
 | `public/partners/amal-bank.png` | Amal Bank — https://amalbankso.so | https://amalexpress.com/wp-content/uploads/2022/09/Amal-Bank-LOGO-2.png | PNG, 1200×774 (source 9064×5850), transparent | © Amal Bank — used with permission as a listed partner |
 | `public/partners/sonyo.jpg` | SONYO — Somaliland National Youth Organization — https://www.sonyo.org | https://sonyo.org/wp-content/uploads/2021/05/SONYO-LAST-1-e1621789789145.jpg | JPEG, 320×116, white background | © SONYO — used with permission as a listed partner |
+| `public/partners/women-of-distinction.png` | Somaliland Women of Distinction Forum | File supplied by client (`Somaliland Women of Distinction Forum Logo.png`, project root) | PNG, 1200px wide (source 2172×724), transparent | Client-owned |
 
-> Note: `women-of-distinction-forum` has no confirmed official source;
-> it renders as a text card until a logo file is provided (see
-> `content/partners.ts`).
+> Note: the Women of Distinction Forum logo was provided directly by the
+> client rather than fetched from a public source.
