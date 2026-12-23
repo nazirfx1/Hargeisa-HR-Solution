@@ -211,6 +211,25 @@ body {
   transition-delay: 0.15s;
 }
 
+/* Mobile partner strip — smaller, chromeless logo cards */
+@media (max-width: 1023.98px) {
+  :root {
+    --partner-card-w: clamp(112px, 33vw, 148px);
+    --partner-card-h: 96px;
+    --partner-logo-h: 44px;
+  }
+
+  .partner-card {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .partner-divider {
+    height: 40px;
+    opacity: 0.6;
+  }
+}
+
 /* Animated gradient divider between partner cards */
 .partner-divider {
   position: relative;
