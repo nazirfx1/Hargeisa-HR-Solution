@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import {
   TowerControl,
   Landmark,
@@ -30,6 +31,50 @@ const FALLBACK = { icon: GraduationCap, line: "Tailored HR support for your sect
 
 export default function IndustriesSection() {
   const { t } = useSite();
+  const listRef = useRef<HTMLUListElement>(null);
+  const pausedRef = useRef(false);
+  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Auto-advance the mobile carousel one card per second; pauses on manual
+  // interaction and resumes after a short idle period.
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+
+    const mq = window.matchMedia("(max-width: 639px)");
+
+    const pause = () => {
+      pausedRef.current = true;
+      if (resumeTimer.current) clearTimeout(resumeTimer.current);
+      resumeTimer.current = setTimeout(() => {
+        pausedRef.current = false;
+      }, 3000);
+    };
+
+    const step = () => {
+      if (!mq.matches || pausedRef.current || document.hidden) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 0) return;
+      const next = el.scrollLeft + el.clientWidth * 0.75;
+      el.scrollTo({
+        left: next >= max - 8 ? 0 : next,
+        behavior: "smooth",
+      });
+    };
+
+    const timer = setInterval(step, 1000);
+    el.addEventListener("pointerdown", pause);
+    el.addEventListener("touchmove", pause, { passive: true });
+    el.addEventListener("wheel", pause, { passive: true });
+
+    return () => {
+      clearInterval(timer);
+      if (resumeTimer.current) clearTimeout(resumeTimer.current);
+      el.removeEventListener("pointerdown", pause);
+      el.removeEventListener("touchmove", pause);
+      el.removeEventListener("wheel", pause);
+    };
+  }, []);
 
   return (
     <section id="industries" className="bg-white dark:bg-transparent">
@@ -44,7 +89,10 @@ export default function IndustriesSection() {
         </div>
 
         <div className="relative mt-12">
-          <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
+          <ul
+            ref={listRef}
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-4"
+          >
           {site.industries.map((industry, i) => {
             const meta = INDUSTRY_META[i] ?? FALLBACK;
             const Icon = meta.icon;

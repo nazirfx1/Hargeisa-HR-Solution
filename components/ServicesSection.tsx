@@ -133,6 +133,8 @@ export default function ServicesSection() {
   const detail = DETAILS[active.id] ?? FALLBACK;
   const ActiveIcon = ICONS[active.icon] ?? Briefcase;
   const mobileTabsRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
+  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Keep the active pill centered in the mobile scroller.
   useEffect(() => {
@@ -147,6 +149,47 @@ export default function ServicesSection() {
       block: "nearest",
     });
   }, [activeId]);
+
+  // Auto-advance the active service on mobile (like the industries carousel);
+  // pauses on manual interaction and resumes after a short idle period.
+  useEffect(() => {
+    const el = mobileTabsRef.current;
+    if (!el) return;
+
+    const mq = window.matchMedia("(max-width: 639px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const pause = () => {
+      pausedRef.current = true;
+      if (resumeTimer.current) clearTimeout(resumeTimer.current);
+      resumeTimer.current = setTimeout(() => {
+        pausedRef.current = false;
+      }, 3000);
+    };
+
+    const step = () => {
+      if (!mq.matches || pausedRef.current || document.hidden || reduced.matches)
+        return;
+      setActiveId((prev) => {
+        const i = site.services.findIndex((s) => s.id === prev);
+        const next = site.services[(i + 1) % site.services.length];
+        return next?.id ?? prev;
+      });
+    };
+
+    const timer = setInterval(step, 4000);
+    el.addEventListener("pointerdown", pause);
+    el.addEventListener("touchmove", pause, { passive: true });
+    el.addEventListener("wheel", pause, { passive: true });
+
+    return () => {
+      clearInterval(timer);
+      if (resumeTimer.current) clearTimeout(resumeTimer.current);
+      el.removeEventListener("pointerdown", pause);
+      el.removeEventListener("touchmove", pause);
+      el.removeEventListener("wheel", pause);
+    };
+  }, []);
 
   return (
     <section id="services" className="relative bg-ice">
