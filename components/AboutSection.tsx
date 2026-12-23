@@ -46,11 +46,11 @@ export default function AboutSection() {
             <h3 className="font-heading mt-8 text-lg font-semibold text-ink dark:text-white sm:mt-10">
               {t.about.valuesTitle}
             </h3>
-            <ul className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-4 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:pb-0">
+            <ul className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mt-4 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:pb-0">
               {about.values.map((value) => (
                 <li
                   key={value.title}
-                  className="w-[200px] shrink-0 snap-start rounded-xl border border-ink/10 bg-white p-4 card-shadow dark:border-white/10 dark:bg-midnight/40 sm:w-auto"
+                  className="w-[200px] shrink-0 snap-start rounded-xl border border-ink/10 bg-white p-4 card-shadow dark:border-white/10 dark:bg-midnight/40 lg:w-auto"
                 >
                   <h4 className="font-heading text-sm font-semibold text-royal dark:text-cyan">
                     {value.title}
