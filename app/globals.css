@@ -219,6 +219,41 @@ body {
   transition-delay: 0.15s;
 }
 
+/* Animated gradient divider between partner cards */
+.partner-divider {
+  position: relative;
+  width: 2px;
+  height: 56px;
+  flex: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #005bd8, #02abf9);
+  opacity: 0.45;
+  overflow: hidden;
+}
+
+.partner-divider::after {
+  content: "";
+  position: absolute;
+  inset: -30% 0;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgb(255 255 255 / 0.9),
+    transparent
+  );
+  animation: partner-divider-shine 3s ease-in-out infinite;
+}
+
+@keyframes partner-divider-shine {
+  0% {
+    transform: translateY(-60%);
+  }
+  60%,
+  100% {
+    transform: translateY(60%);
+  }
+}
+
 /* One-shot heading reveal on scroll entry */
 .reveal-once {
   opacity: 0;

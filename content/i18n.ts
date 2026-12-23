@@ -23,7 +23,7 @@ const en = {
     subtitle:
       "We help organisations find, hire and develop great talent — and help job seekers find the right opportunity.",
     hireCta: "Hire talent",
-    jobCta: "Find a job",
+    jobCta: "Need a Consultant",
   },
   paths: {
     title: "Who are you?",
@@ -181,7 +181,7 @@ const so: typeof en = {
     subtitle:
       "Waxaan u caawinnaa uruuradka inay helaan, iibsadaan oo horumariyaan shaqaale tayo leh, dojigaasha-na ka caawinna inay helaan fursad saxda ah.",
     hireCta: "Shaqo u qab",
-    jobCta: "Shaqo raadi",
+    jobCta: "U baahan Konsultant",
   },
   paths: {
     title: "Adigu kee baad tahay?",

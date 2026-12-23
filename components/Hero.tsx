@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { useSite } from "@/components/providers";
 
 export default function Hero() {
@@ -29,18 +30,26 @@ export default function Hero() {
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink/70 lg:mx-0">
             {t.hero.subtitle}
           </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-4 lg:justify-start">
+          <div className="mt-9 flex flex-nowrap items-center justify-center gap-3 lg:justify-start">
             <a
               href="#contact"
-              className="flex w-full items-center justify-center rounded-xl bg-royal px-7 py-3.5 font-semibold text-white shadow-lg shadow-royal/25 transition hover:-translate-y-0.5 hover:bg-bright sm:w-auto"
+              className="group flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-royal px-5 py-2.5 text-[13px] font-semibold text-white shadow-lg shadow-royal/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-bright hover:shadow-xl hover:shadow-royal/30"
             >
               {t.hero.hireCta}
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </a>
             <a
-              href="#jobs"
-              className="flex w-full items-center justify-center rounded-xl border border-ink/15 bg-white px-7 py-3.5 font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-royal hover:text-royal sm:w-auto"
+              href="#contact"
+              className="group flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-ink/15 bg-white px-5 py-2.5 text-[13px] font-semibold text-ink shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-royal hover:text-royal"
             >
               {t.hero.jobCta}
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-all duration-300 group-hover:translate-x-1 group-hover:text-royal"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>

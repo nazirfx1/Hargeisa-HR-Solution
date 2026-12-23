@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import {
+  Fragment,
   useEffect,
   useRef,
   useState,
@@ -90,7 +91,7 @@ function PartnerCard({
   );
 
   const cls =
-    "partner-card relative flex h-(--partner-card-h) w-(--partner-card-w) shrink-0 flex-col items-center justify-center rounded-2xl border border-ink/10 bg-white px-4 card-shadow hover:border-royal/40 focus-visible:border-royal/60 focus-visible:outline-none";
+    "partner-card relative flex h-(--partner-card-h) w-(--partner-card-w) shrink-0 flex-col items-center justify-center rounded-2xl bg-white px-4 card-shadow focus-visible:outline-none";
 
   if (partner.url) {
     return (
@@ -299,13 +300,22 @@ export default function PartnersSection() {
               {Array.from({ length: REPEAT }).map((_, r) => (
                 <ul
                   key={r}
-                  className="flex gap-4 pr-4"
+                  className="flex items-center gap-3 pr-3"
                   aria-hidden={r > 0 || undefined}
                 >
-                  {partners.map((p) => (
-                    <li key={p.name} className="flex">
-                      <PartnerCard partner={p} duplicate={r > 0} />
-                    </li>
+                  {partners.map((p, i) => (
+                    <Fragment key={p.name}>
+                      <li className="flex items-center gap-3">
+                        <PartnerCard partner={p} duplicate={r > 0} />
+                        <span
+                          aria-hidden="true"
+                          className="partner-divider shrink-0"
+                          style={{
+                            animationDelay: `${i * 0.3 + r * 0.12}s`,
+                          }}
+                        />
+                      </li>
+                    </Fragment>
                   ))}
                 </ul>
               ))}
