@@ -14,35 +14,38 @@ export default function Hero() {
         <div className="absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-cyan/10 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:pb-24 lg:pt-20">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-14 text-center sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:pb-24 lg:pt-20 lg:text-left">
         <div>
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-bright/30 bg-white/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-royal shadow-sm backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-bright" aria-hidden="true" />
+          <p className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-bright/30 bg-white/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-royal shadow-sm backdrop-blur">
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-bright"
+              aria-hidden="true"
+            />
             {t.hero.eyebrow}
           </p>
           <h1 className="font-heading text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl">
             {t.hero.title}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink/70 lg:mx-0">
             {t.hero.subtitle}
           </p>
-          <div className="mt-9 flex flex-wrap gap-4">
+          <div className="mt-9 flex flex-wrap justify-center gap-4 lg:justify-start">
             <a
               href="#contact"
-              className="rounded-xl bg-royal px-7 py-3.5 font-semibold text-white shadow-lg shadow-royal/25 transition hover:-translate-y-0.5 hover:bg-bright"
+              className="flex w-full items-center justify-center rounded-xl bg-royal px-7 py-3.5 font-semibold text-white shadow-lg shadow-royal/25 transition hover:-translate-y-0.5 hover:bg-bright sm:w-auto"
             >
               {t.hero.hireCta}
             </a>
             <a
               href="#jobs"
-              className="rounded-xl border border-ink/15 bg-white px-7 py-3.5 font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-royal hover:text-royal"
+              className="flex w-full items-center justify-center rounded-xl border border-ink/15 bg-white px-7 py-3.5 font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-royal hover:text-royal sm:w-auto"
             >
               {t.hero.jobCta}
             </a>
           </div>
         </div>
 
-        <div className="relative">
+        <div className="relative mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none">
           <div className="reveal-img overflow-hidden rounded-3xl border border-ink/10 shadow-2xl shadow-navy/15">
             <Image
               src="/images/hero.webp"

@@ -34,11 +34,14 @@ function PartnerCard({
 }) {
   const body = (
     <>
-      <span
-        className="relative flex items-center justify-center"
-        style={{ width: "var(--partner-logo-w)", height: "var(--partner-logo-h)" }}
-      >
-        {partner.logo ? (
+      {partner.logo ? (
+        <span
+          className="relative flex items-center justify-center"
+          style={{
+            width: "var(--partner-logo-w)",
+            height: "var(--partner-logo-h)",
+          }}
+        >
           <Image
             src={partner.logo}
             alt={partner.alt}
@@ -46,19 +49,22 @@ function PartnerCard({
             sizes="(max-width: 640px) 45vw, 220px"
             className="object-contain"
             style={
-              partner.scale ? { transform: `scale(${partner.scale})` } : undefined
+              partner.scale
+                ? { transform: `scale(${partner.scale})` }
+                : undefined
             }
           />
-        ) : (
-          <Handshake
-            className="h-9 w-9 text-royal/60"
-            aria-hidden="true"
-          />
-        )}
-      </span>
-      <span className="mt-3 line-clamp-2 min-h-10 text-center text-sm font-semibold leading-snug text-ink">
-        {partner.name}
-      </span>
+        </span>
+      ) : (
+        <>
+          <span className="flex items-center justify-center">
+            <Handshake className="h-9 w-9 text-royal/60" aria-hidden="true" />
+          </span>
+          <span className="mt-3 line-clamp-2 px-2 text-center text-sm font-semibold leading-snug text-ink">
+            {partner.name}
+          </span>
+        </>
+      )}
       <svg
         className="partner-wave pointer-events-none absolute inset-x-4 bottom-0 h-3 w-[calc(100%-2rem)]"
         viewBox="0 0 200 12"

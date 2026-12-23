@@ -166,7 +166,7 @@ export default function SiteHeader() {
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               aria-label="WhatsApp"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#02ABF9] text-white shadow-lg transition active:scale-95"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-lg shadow-[#25D366]/40 transition active:scale-95"
             >
               <WhatsAppIcon className="h-[18px] w-[18px]" />
             </a>

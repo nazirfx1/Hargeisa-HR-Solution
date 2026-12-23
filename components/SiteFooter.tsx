@@ -349,7 +349,7 @@ function MobileFooter() {
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-14 flex-col items-center justify-center gap-1.5 rounded-2xl bg-royal text-white shadow-lg shadow-royal/30 transition active:bg-bright"
+            className="flex min-h-14 flex-col items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-lg shadow-[#25D366]/30 transition active:brightness-90"
           >
             <WhatsAppIcon className="h-5 w-5" />
             <span className="text-[11px] font-semibold">WhatsApp</span>
