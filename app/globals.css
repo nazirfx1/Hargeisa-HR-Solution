@@ -143,6 +143,64 @@ body {
   color: var(--color-royal);
 }
 
+/* How we work — scroll-drawn timeline + traveling indicator */
+@supports (animation-timeline: view()) {
+  .timeline-draw {
+    transform: scaleY(0);
+    transform-origin: top;
+    animation: timeline-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 15% cover 70%;
+  }
+}
+
+@keyframes timeline-draw {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Glowing dot that travels the full height of the line */
+.timeline-traveler {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  pointer-events: none;
+}
+
+.timeline-traveler::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #005bd8, #02abf9);
+  box-shadow: 0 0 14px rgb(2 171 249 / 0.8);
+  animation: timeline-travel 3.2s ease-in-out infinite;
+}
+
+@keyframes timeline-travel {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -150,7 +208,9 @@ body {
   }
   .wave-path,
   .scroll-progress,
-  .reveal-img {
+  .reveal-img,
+  .timeline-draw,
+  .timeline-traveler::before {
     animation: none !important;
   }
   .wave-path {
@@ -161,6 +221,12 @@ body {
   }
   .scroll-progress {
     transform: scaleX(1);
+  }
+  .timeline-draw {
+    transform: scaleY(1);
+  }
+  .timeline-traveler::before {
+    opacity: 0;
   }
 }
 

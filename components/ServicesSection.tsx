@@ -12,6 +12,7 @@ import {
   Handshake,
   ChevronRight,
   CheckCircle2,
+  ChevronLeft,
   MessageSquareText,
   type LucideIcon,
 } from "lucide-react";
@@ -123,69 +124,70 @@ const FALLBACK: ServiceDetail = {
   points: ["Tailored service scope", "Dedicated point of contact"],
 };
 
+const SLIDE_MS = 4500;
+
 export default function ServicesSection() {
   const { t, lang } = useSite();
-  const [activeId, setActiveId] = useState<string>(
-    site.services[0]?.id ?? "",
-  );
-  const active =
-    site.services.find((s) => s.id === activeId) ?? site.services[0];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = site.services[activeIndex] ?? site.services[0];
   const detail = DETAILS[active.id] ?? FALLBACK;
   const ActiveIcon = ICONS[active.icon] ?? Briefcase;
-  const mobileTabsRef = useRef<HTMLDivElement>(null);
+
+  // --- Mobile carousel ---
+  const carouselRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const activeIndexRef = useRef(0);
 
-  // Keep the active pill centered in the mobile scroller.
   useEffect(() => {
-    const el = mobileTabsRef.current?.querySelector<HTMLElement>(
-      `[data-service-tab="${activeId}"]`,
-    );
-    el?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-      inline: "center",
-      block: "nearest",
-    });
-  }, [activeId]);
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
 
-  // Auto-scroll the mobile tab strip (like the industries carousel) and keep
-  // the centered tab selected, so its detail card is the one displayed.
-  // Pauses on interaction; desktop sidebar is unaffected.
+  const prefersReduced = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const slideTo = (index: number, smooth = true) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const slides = el.querySelectorAll<HTMLElement>("[data-service-slide]");
+    const slide = slides[index];
+    if (!slide) return;
+    const left =
+      slide.offsetLeft - (el.clientWidth - slide.offsetWidth) / 2;
+    el.scrollTo({ left: Math.max(0, left), behavior: smooth ? "smooth" : "auto" });
+  };
+
+  // Auto-advance + scroll-sync + pause-on-interaction (mobile only)
   useEffect(() => {
-    const el = mobileTabsRef.current;
+    const el = carouselRef.current;
     if (!el) return;
 
     const mq = window.matchMedia("(max-width: 1023.98px)");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const pause = () => {
       pausedRef.current = true;
       if (resumeTimer.current) clearTimeout(resumeTimer.current);
       resumeTimer.current = setTimeout(() => {
         pausedRef.current = false;
-      }, 3000);
+      }, 3500);
     };
 
-    // Select the tab nearest the horizontal center of the scroller.
-    const syncActive = () => {
+    const syncIndex = () => {
       if (!mq.matches) return;
       const center = el.scrollLeft + el.clientWidth / 2;
-      let bestId: string | null = null;
+      let best = 0;
       let bestDist = Infinity;
-      el.querySelectorAll<HTMLElement>("[data-service-tab]").forEach((tab) => {
-        const tabCenter = tab.offsetLeft + tab.offsetWidth / 2;
-        const dist = Math.abs(tabCenter - center);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestId = tab.dataset.serviceTab ?? null;
-        }
-      });
-      if (bestId) {
-        const id: string = bestId;
-        setActiveId((prev) => (prev === id ? prev : id));
-      }
+      el.querySelectorAll<HTMLElement>("[data-service-slide]").forEach(
+        (slide, i) => {
+          const c = slide.offsetLeft + slide.offsetWidth / 2;
+          const d = Math.abs(c - center);
+          if (d < bestDist) {
+            bestDist = d;
+            best = i;
+          }
+        },
+      );
+      setActiveIndex((prev) => (prev === best ? prev : best));
     };
 
     let raf = 0;
@@ -193,23 +195,19 @@ export default function ServicesSection() {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        syncActive();
+        syncIndex();
       });
     };
 
     const step = () => {
-      if (!mq.matches || pausedRef.current || document.hidden || reduced.matches)
+      if (!mq.matches || pausedRef.current || document.hidden || prefersReduced())
         return;
-      const max = el.scrollWidth - el.clientWidth;
-      if (max <= 0) return;
-      const next = el.scrollLeft + el.clientWidth * 0.6;
-      el.scrollTo({
-        left: next >= max - 8 ? 0 : next,
-        behavior: "smooth",
-      });
+      const count = site.services.length;
+      const next = (activeIndexRef.current + 1) % count;
+      slideTo(next);
     };
 
-    const timer = setInterval(step, 2500);
+    const timer = setInterval(step, SLIDE_MS);
     el.addEventListener("scroll", onScroll, { passive: true });
     el.addEventListener("pointerdown", pause);
     el.addEventListener("touchmove", pause, { passive: true });
@@ -225,6 +223,11 @@ export default function ServicesSection() {
       el.removeEventListener("wheel", pause);
     };
   }, []);
+
+  const goPrev = () =>
+    slideTo((activeIndex - 1 + site.services.length) % site.services.length);
+  const goNext = () =>
+    slideTo((activeIndex + 1) % site.services.length);
 
   return (
     <section id="services" className="relative overflow-x-clip bg-ice">
@@ -264,59 +267,129 @@ export default function ServicesSection() {
           <p className="mt-4 text-lg text-ink/70">{t.services.subtitle}</p>
         </div>
 
-        <div className="mt-12 grid min-w-0 gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8">
-          {/* Mobile: modern pill scroller with edge fade */}
-          <div className="relative lg:hidden">
-            <div
-              ref={mobileTabsRef}
-              role="tablist"
-              aria-label={t.services.title}
-              className="flex snap-x snap-mandatory gap-2 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {site.services.map((service) => {
-                const Icon = ICONS[service.icon] ?? Briefcase;
-                const isActive = service.id === activeId;
-                return (
-                  <button
-                    key={service.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-controls="service-detail-panel"
-                    data-service-tab={service.id}
-                    onClick={() => setActiveId(service.id)}
-                    className={`flex min-h-[44px] shrink-0 snap-center items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition ${
-                      isActive
-                        ? "brand-gradient border-transparent text-white shadow-lg shadow-royal/25"
-                        : "border-ink/10 bg-white text-ink/75 hover:border-royal/40 hover:text-royal"
-                    }`}
-                  >
-                    <Icon
-                      className={`h-4 w-4 ${isActive ? "text-white" : "text-royal"}`}
-                      aria-hidden="true"
-                    />
+        {/* ============ MOBILE: dedicated card carousel ============ */}
+        <div className="relative mt-10 lg:hidden">
+          <div
+            ref={carouselRef}
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {site.services.map((service, i) => {
+              const Icon = ICONS[service.icon] ?? Briefcase;
+              const d = DETAILS[service.id] ?? FALLBACK;
+              const isActive = i === activeIndex;
+              return (
+                <article
+                  key={service.id}
+                  data-service-slide
+                  className={`flex w-[86%] shrink-0 snap-center flex-col rounded-3xl border bg-white p-6 card-shadow-lg transition-opacity sm:w-[70%] ${
+                    isActive
+                      ? "border-royal/30 opacity-100"
+                      : "border-ink/10 opacity-90"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-royal/10 text-royal">
+                      <Icon className="h-6 w-6" aria-hidden="true" />
+                    </span>
+                    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-medium text-amber-800">
+                      {service.status}
+                    </span>
+                  </div>
+                  <h3 className="font-heading mt-4 text-lg font-bold text-ink">
                     {service.title}
-                  </button>
-                );
-              })}
-            </div>
-            {/* scroll hint fade */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-ice to-transparent"
-            />
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/70">
+                    {d.description}
+                  </p>
+                  <ul className="mt-4 grid flex-1 content-start gap-2">
+                    {d.points.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2 text-[13px] leading-snug text-ink/75"
+                      >
+                        <CheckCircle2
+                          className="mt-0.5 h-4 w-4 shrink-0 text-bright"
+                          aria-hidden="true"
+                        />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href="#contact"
+                    className="mt-5 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-royal px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-royal/25 transition hover:bg-bright"
+                  >
+                    <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+                    {lang === "en" ? "Discuss this service" : "La hadal Adeeggan"}
+                  </a>
+                </article>
+              );
+            })}
           </div>
 
-          {/* Desktop: vertical sidebar */}
+          {/* edge fades */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-ice to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-ice to-transparent"
+          />
+
+          {/* prev / next arrows */}
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous service"
+            className="absolute -left-1 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-ink/10 bg-white text-ink shadow-md transition hover:border-royal hover:text-royal sm:flex"
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next service"
+            className="absolute -right-1 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-ink/10 bg-white text-ink shadow-md transition hover:border-royal hover:text-royal sm:flex"
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+
+          {/* dots */}
+          <div
+            className="mt-5 flex items-center justify-center gap-2"
+            role="tablist"
+            aria-label={t.services.title}
+          >
+            {site.services.map((service, i) => (
+              <button
+                key={service.id}
+                type="button"
+                role="tab"
+                aria-selected={i === activeIndex}
+                aria-label={service.title}
+                onClick={() => slideTo(i)}
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  i === activeIndex
+                    ? "w-7 bg-royal"
+                    : "w-2.5 bg-ink/20 hover:bg-royal/50"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* ============ DESKTOP: sidebar + detail panel ============ */}
+        <div className="mt-12 hidden gap-8 lg:grid lg:grid-cols-[300px_minmax(0,1fr)]">
           <div
             role="tablist"
             aria-label={t.services.title}
             aria-orientation="vertical"
-            className="hidden lg:flex lg:flex-col lg:gap-2"
+            className="flex flex-col gap-2"
           >
-            {site.services.map((service) => {
+            {site.services.map((service, i) => {
               const Icon = ICONS[service.icon] ?? Briefcase;
-              const isActive = service.id === activeId;
+              const isActive = i === activeIndex;
               return (
                 <button
                   key={service.id}
@@ -324,7 +397,7 @@ export default function ServicesSection() {
                   role="tab"
                   aria-selected={isActive}
                   aria-controls="service-detail-panel"
-                  onClick={() => setActiveId(service.id)}
+                  onClick={() => setActiveIndex(i)}
                   className={`group flex min-h-[52px] w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition ${
                     isActive
                       ? "border-royal/30 bg-white card-shadow-lg"
