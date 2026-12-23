@@ -150,8 +150,8 @@ export default function ServicesSection() {
     });
   }, [activeId]);
 
-  // Auto-advance the active service on mobile (like the industries carousel);
-  // pauses on manual interaction and resumes after a short idle period.
+  // Auto-scroll the mobile tab strip (like the industries carousel);
+  // selection only changes when a tab is tapped. Pauses on interaction.
   useEffect(() => {
     const el = mobileTabsRef.current;
     if (!el) return;
@@ -170,14 +170,16 @@ export default function ServicesSection() {
     const step = () => {
       if (!mq.matches || pausedRef.current || document.hidden || reduced.matches)
         return;
-      setActiveId((prev) => {
-        const i = site.services.findIndex((s) => s.id === prev);
-        const next = site.services[(i + 1) % site.services.length];
-        return next?.id ?? prev;
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 0) return;
+      const next = el.scrollLeft + el.clientWidth * 0.6;
+      el.scrollTo({
+        left: next >= max - 8 ? 0 : next,
+        behavior: "smooth",
       });
     };
 
-    const timer = setInterval(step, 4000);
+    const timer = setInterval(step, 2500);
     el.addEventListener("pointerdown", pause);
     el.addEventListener("touchmove", pause, { passive: true });
     el.addEventListener("wheel", pause, { passive: true });
