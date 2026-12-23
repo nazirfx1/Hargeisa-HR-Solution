@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { MapPin } from "lucide-react";
 import { site } from "@/content/site";
 import { useSite } from "@/components/providers";
 
@@ -25,19 +24,6 @@ export default function FounderSection() {
               height={1000}
               className="h-auto w-full object-cover"
             />
-            <div className="founder-chip absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-xl border border-white/40 bg-white/85 px-4 py-3 shadow-lg backdrop-blur-md sm:inset-x-auto sm:right-4 sm:w-auto dark:border-white/10 dark:bg-midnight/80">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-royal/10 text-royal">
-                <MapPin className="h-4.5 w-4.5" aria-hidden="true" />
-              </span>
-              <span className="min-w-0">
-                <span className="block font-heading text-sm font-bold leading-tight text-ink dark:text-white">
-                  {ceo.name}
-                </span>
-                <span className="block text-xs text-ink/60 dark:text-ice/70">
-                  {ceo.title} · Hargeisa
-                </span>
-              </span>
-            </div>
           </div>
         </div>
 
