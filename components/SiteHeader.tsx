@@ -96,7 +96,7 @@ export default function SiteHeader() {
             href="#top"
             aria-label={site.name}
             onClick={() => setOpen(false)}
-            className="inline-block rounded-lg bg-white/95 px-2.5 py-1.5"
+            className="inline-block"
           >
             <Image
               src="/brand/logo-mobile.png"
