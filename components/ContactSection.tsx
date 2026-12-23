@@ -1,8 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CheckCircle2, Mail, Phone } from "lucide-react";
+import {
+  Briefcase,
+  Building2,
+  Check,
+  CheckCircle2,
+  Loader2,
+  Mail,
+  MessageSquare,
+  Phone,
+  Send,
+  UploadCloud,
+  User,
+  type LucideIcon,
+} from "lucide-react";
 import { site } from "@/content/site";
 import { useSite } from "@/components/providers";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -23,24 +36,137 @@ interface EnquiryFormProps {
   applyJob: string;
 }
 
+const fieldBase =
+  "w-full rounded-xl border bg-white/80 text-sm text-ink shadow-sm transition-all duration-300 placeholder:text-ink/30 hover:border-ink/30 focus:outline-none focus:ring-4 dark:border-white/15 dark:bg-white/5 dark:text-white dark:placeholder:text-ice/40 dark:hover:border-white/30";
+const fieldOk =
+  "border-ink/15 focus:border-royal focus:bg-white focus:ring-royal/15 dark:focus:border-cyan dark:focus:ring-cyan/20";
+const fieldBad =
+  "border-red-400/60 bg-red-50/40 focus:border-red-500 focus:ring-red-100 dark:border-red-400/50 dark:bg-red-500/5 dark:focus:ring-red-500/15";
+const labelCls =
+  "mb-1.5 block text-[13px] font-semibold text-ink/80 dark:text-ice/90";
+const errCls = "mt-1.5 text-xs font-medium text-red-600 dark:text-red-300";
+
+function FieldShell({
+  label,
+  htmlFor,
+  required,
+  error,
+  children,
+}: {
+  label: string;
+  htmlFor: string;
+  required?: boolean;
+  error?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="group">
+      <label htmlFor={htmlFor} className={labelCls}>
+        {label}{" "}
+        {required && (
+          <span className="text-royal dark:text-cyan" aria-hidden="true">
+            *
+          </span>
+        )}
+      </label>
+      {children}
+      {error && (
+        <motion.p
+          initial={{ opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          className={errCls}
+        >
+          {error}
+        </motion.p>
+      )}
+    </div>
+  );
+}
+
+function TextField({
+  icon: Icon,
+  id,
+  name,
+  label,
+  type = "text",
+  required,
+  autoComplete,
+  error,
+  defaultValue,
+  inputMode,
+}: {
+  icon: LucideIcon;
+  id: string;
+  name: string;
+  label: string;
+  type?: string;
+  required?: boolean;
+  autoComplete?: string;
+  error?: string;
+  defaultValue?: string;
+  inputMode?: "text" | "tel" | "email" | "numeric" | "search" | "url";
+}) {
+  return (
+    <FieldShell label={label} htmlFor={id} required={required} error={error}>
+      <div className="relative">
+        <Icon
+          className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/35 transition-colors duration-300 group-focus-within:text-royal dark:text-ice/40 dark:group-focus-within:text-cyan"
+          aria-hidden="true"
+        />
+        <input
+          id={id}
+          name={name}
+          type={type}
+          required={required}
+          autoComplete={autoComplete}
+          defaultValue={defaultValue}
+          inputMode={inputMode}
+          placeholder={label}
+          aria-invalid={error ? true : undefined}
+          className={`h-12 pl-11 pr-4 ${fieldBase} ${error ? fieldBad : fieldOk}`}
+        />
+      </div>
+    </FieldShell>
+  );
+}
+
 function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
   const { t } = useSite();
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [consent, setConsent] = useState(false);
+  const [cvName, setCvName] = useState("");
+  const [dragOver, setDragOver] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   if (status === "success") {
     return (
-      <div className="flex min-h-40 flex-col items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-50 p-8 text-center dark:bg-emerald-500/10">
-        <CheckCircle2 className="h-12 w-12 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+      <motion.div
+        initial={{ opacity: 0, scale: 0.92, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ type: "spring", stiffness: 260, damping: 22 }}
+        className="flex min-h-40 flex-col items-center justify-center rounded-2xl border border-emerald-500/40 bg-emerald-50 p-8 text-center dark:bg-emerald-500/10"
+      >
+        <motion.span
+          initial={{ scale: 0, rotate: -30 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 300, damping: 15, delay: 0.1 }}
+        >
+          <CheckCircle2 className="h-12 w-12 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+        </motion.span>
         <p className="mt-4 text-lg font-semibold text-ink dark:text-white">{t.contact.success}</p>
-      </div>
+      </motion.div>
     );
   }
 
   if (status === "error") {
     return (
-      <div className="flex min-h-40 flex-col items-center justify-center rounded-xl border border-red-400/40 bg-red-50 p-8 text-center dark:bg-red-500/10">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.92, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ type: "spring", stiffness: 260, damping: 22 }}
+        className="flex min-h-40 flex-col items-center justify-center rounded-2xl border border-red-400/40 bg-red-50 p-8 text-center dark:bg-red-500/10"
+      >
         <p className="text-lg font-semibold text-ink dark:text-white">{t.contact.error}</p>
         <button
           type="button"
@@ -49,7 +175,7 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
         >
           OK
         </button>
-      </div>
+      </motion.div>
     );
   }
 
@@ -123,16 +249,11 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
     }
   }
 
-  const inputCls =
-    "mt-1.5 w-full rounded-lg border border-ink/20 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 min-h-12 focus:border-royal focus:outline-none dark:border-white/20 dark:bg-white/5 dark:text-white dark:placeholder:text-ice/40 dark:focus:border-cyan";
-  const labelCls = "block text-sm font-medium text-ink/80 dark:text-ice/90";
-  const errCls = "mt-1 text-xs font-medium text-red-600 dark:text-red-300";
-
   return (
     <form
       onSubmit={handleSubmit}
       encType="multipart/form-data"
-      className="rounded-2xl border border-ink/10 bg-white p-5 card-shadow sm:p-6 dark:border-white/10 dark:bg-white/5"
+      className="rounded-2xl border border-ink/10 bg-white p-5 card-shadow transition-all duration-300 hover:border-royal/25 hover:shadow-xl hover:shadow-royal/10 sm:p-6 dark:border-white/10 dark:bg-white/5 dark:hover:border-cyan/30 dark:hover:shadow-cyan/10"
       noValidate
     >
       <input type="hidden" name="kind" value={kind} />
@@ -151,126 +272,197 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor={`${kind}-name`} className={labelCls}>
-            {t.contact.name} <span className="text-royal dark:text-cyan">*</span>
-          </label>
-          <input
-            id={`${kind}-name`}
-            name="name"
-            type="text"
-            required
-            className={inputCls}
-            autoComplete="name"
-          />
-          {errors.name && <p className={errCls}>{errors.name}</p>}
-        </div>
-        <div>
-          <label htmlFor={`${kind}-email`} className={labelCls}>
-            {t.contact.email} <span className="text-royal dark:text-cyan">*</span>
-          </label>
-          <input
-            id={`${kind}-email`}
-            name="email"
-            type="email"
-            required
-            className={inputCls}
-            autoComplete="email"
-          />
-          {errors.email && <p className={errCls}>{errors.email}</p>}
-        </div>
-        <div>
-          <label htmlFor={`${kind}-phone`} className={labelCls}>
-            {t.contact.phone}
-          </label>
-          <input
-            id={`${kind}-phone`}
-            name="phone"
-            type="tel"
-            className={inputCls}
-            autoComplete="tel"
-          />
-        </div>
+        <TextField
+          icon={User}
+          id={`${kind}-name`}
+          name="name"
+          label={t.contact.name}
+          required
+          autoComplete="name"
+          error={errors.name}
+        />
+        <TextField
+          icon={Mail}
+          id={`${kind}-email`}
+          name="email"
+          label={t.contact.email}
+          type="email"
+          required
+          autoComplete="email"
+          error={errors.email}
+        />
+        <TextField
+          icon={Phone}
+          id={`${kind}-phone`}
+          name="phone"
+          label={t.contact.phone}
+          type="tel"
+          autoComplete="tel"
+          inputMode="tel"
+        />
         {kind === "employer" ? (
-          <div>
-            <label htmlFor={`${kind}-company`} className={labelCls}>
-              {t.contact.company}
-            </label>
-            <input
-              id={`${kind}-company`}
-              name="company"
-              type="text"
-              className={inputCls}
-              autoComplete="organization"
-            />
-          </div>
+          <TextField
+            icon={Building2}
+            id={`${kind}-company`}
+            name="company"
+            label={t.contact.company}
+            autoComplete="organization"
+          />
         ) : (
-          <div>
-            <label htmlFor={`${kind}-role`} className={labelCls}>
-              {t.contact.role}
-            </label>
-            <input
-              id={`${kind}-role`}
-              name="role"
-              type="text"
-              className={inputCls}
-            />
-          </div>
+          <TextField
+            icon={Briefcase}
+            id={`${kind}-role`}
+            name="role"
+            label={t.contact.role}
+          />
         )}
       </div>
 
       <div className="mt-4">
-        <label htmlFor={`${kind}-message`} className={labelCls}>
-          {t.contact.message} <span className="text-royal dark:text-cyan">*</span>
-        </label>
-        <textarea
-          id={`${kind}-message`}
-          name="message"
+        <FieldShell
+          label={t.contact.message}
+          htmlFor={`${kind}-message`}
           required
-          rows={5}
-          defaultValue={
-            applyJob ? `Position: ${applyJob}` : undefined
-          }
-          className={`${inputCls} resize-y`}
-        />
-        {errors.message && <p className={errCls}>{errors.message}</p>}
+          error={errors.message}
+        >
+          <div className="group relative">
+            <MessageSquare
+              className="pointer-events-none absolute left-4 top-4 h-4 w-4 text-ink/35 transition-colors duration-300 group-focus-within:text-royal dark:text-ice/40 dark:group-focus-within:text-cyan"
+              aria-hidden="true"
+            />
+            <textarea
+              id={`${kind}-message`}
+              name="message"
+              required
+              rows={5}
+              defaultValue={
+                applyJob ? `Position: ${applyJob}` : undefined
+              }
+              placeholder={t.contact.message}
+              aria-invalid={errors.message ? true : undefined}
+              className={`min-h-32 resize-y px-4 pt-4 pb-4 pl-11 ${fieldBase} ${
+                errors.message ? fieldBad : fieldOk
+              }`}
+            />
+          </div>
+        </FieldShell>
       </div>
 
       {kind === "seeker" && (
         <div className="mt-4">
-          <label htmlFor={`${kind}-cv`} className={labelCls}>
-            {t.contact.cv}
-          </label>
-          <input
-            id={`${kind}-cv`}
-            name="cv"
-            type="file"
-            accept=".pdf,.docx"
-            className="mt-1.5 w-full text-sm text-ink/70 file:mr-4 file:rounded-full file:border-0 file:bg-royal file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white dark:text-ice/80"
-          />
-          {errors.cv && <p className={errCls}>{errors.cv}</p>}
+          <FieldShell label={t.contact.cv} htmlFor={`${kind}-cv`} error={errors.cv}>
+            <input
+              ref={fileRef}
+              id={`${kind}-cv`}
+              name="cv"
+              type="file"
+              accept=".pdf,.docx"
+              className="sr-only"
+              onChange={(e) => setCvName(e.target.files?.[0]?.name ?? "")}
+            />
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragOver(true);
+              }}
+              onDragLeave={() => setDragOver(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setDragOver(false);
+                const f = e.dataTransfer.files?.[0];
+                if (f && fileRef.current) {
+                  const dt = new DataTransfer();
+                  dt.items.add(f);
+                  fileRef.current.files = dt.files;
+                  setCvName(f.name);
+                }
+              }}
+              className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 border-dashed px-4 py-3 text-left text-sm transition-all duration-300 ${
+                dragOver
+                  ? "scale-[1.01] border-royal bg-royal/10 text-royal dark:border-cyan dark:bg-cyan/10 dark:text-cyan"
+                  : errors.cv
+                    ? "border-red-400/60 bg-red-50/40 text-red-600 dark:border-red-400/50 dark:bg-red-500/5 dark:text-red-300"
+                    : "border-ink/20 bg-white/60 text-ink/70 hover:border-royal/50 hover:bg-royal/5 dark:border-white/20 dark:bg-white/5 dark:text-ice/70 dark:hover:border-cyan/50 dark:hover:bg-cyan/10"
+              }`}
+            >
+              <span
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                  dragOver
+                    ? "bg-royal text-white dark:bg-cyan dark:text-midnight"
+                    : "bg-royal/10 text-royal dark:bg-cyan/15 dark:text-cyan"
+                }`}
+              >
+                <UploadCloud className="h-4.5 w-4.5" aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate font-medium">
+                  {cvName || t.contact.cv}
+                </span>
+                {!cvName && (
+                  <span className="block text-xs text-ink/45 dark:text-ice/50">
+                    PDF or DOCX · max 4 MB
+                  </span>
+                )}
+              </span>
+            </button>
+          </FieldShell>
         </div>
       )}
 
-      <div className="mt-4">
-        <label className="flex items-start gap-3 text-sm text-ink/80 dark:text-ice/80">
-          <input
-            type="checkbox"
-            name="consent"
-            checked={consent}
-            onChange={(e) => setConsent(e.target.checked)}
-            className="mt-1 h-5 w-5 shrink-0 accent-[#02abf9]"
-          />
+      <div className="mt-5">
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={consent}
+          onClick={() => setConsent((v) => !v)}
+          className="flex w-full items-start gap-3 text-left text-sm text-ink/80 transition-colors hover:text-ink dark:text-ice/80 dark:hover:text-white sm:w-auto"
+        >
+          <span
+            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 transition-all duration-200 ${
+              consent
+                ? "border-royal bg-royal dark:border-cyan dark:bg-cyan"
+                : "border-ink/30 bg-white dark:border-white/30 dark:bg-white/5"
+            }`}
+          >
+            <AnimatePresence>
+              {consent && (
+                <motion.span
+                  initial={{ scale: 0, rotate: -45 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  exit={{ scale: 0 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 22 }}
+                >
+                  <Check className="h-3.5 w-3.5 text-white dark:text-midnight" strokeWidth={3} aria-hidden="true" />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </span>
           <span>{t.contact.consent}</span>
-        </label>
-        {errors.consent && <p className={errCls}>{errors.consent}</p>}
+        </button>
+        <input type="hidden" name="consent" value={consent ? "on" : ""} />
+        {errors.consent && (
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className={errCls}>
+            {errors.consent}
+          </motion.p>
+        )}
       </div>
 
       <button
         type="submit"
         disabled={status === "sending" || !consent}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full brand-gradient px-6 font-semibold text-white shadow-lg shadow-royal/30 transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="group relative mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-full brand-gradient px-6 font-semibold text-white shadow-lg shadow-royal/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-royal/40 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:w-auto"
       >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+        />
+        {status === "sending" ? (
+          <Loader2 className="h-4.5 w-4.5 animate-spin" aria-hidden="true" />
+        ) : (
+          <Send className="h-4.5 w-4.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+        )}
         {status === "sending"
           ? t.contact.sending
           : kind === "employer"
@@ -402,13 +594,23 @@ export default function ContactSection() {
                   role="tab"
                   aria-selected={tab === k}
                   onClick={() => setTab(k)}
-                  className={`min-h-11 flex-1 rounded-full px-3 text-sm font-semibold transition sm:text-base ${
+                  className={`relative min-h-11 flex-1 overflow-hidden rounded-full px-3 text-sm font-semibold transition-colors duration-300 sm:text-base ${
                     tab === k
-                      ? "brand-gradient text-white"
+                      ? "text-white"
                       : "text-ink/60 hover:text-ink dark:text-ice/70 dark:hover:text-white"
                   }`}
                 >
-                  {k === "employer" ? t.contact.employerTab : t.contact.seekerTab}
+                  {tab === k && (
+                    <motion.span
+                      layoutId="contact-tab-pill"
+                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                      className="brand-gradient absolute inset-0 rounded-full"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">
+                    {k === "employer" ? t.contact.employerTab : t.contact.seekerTab}
+                  </span>
                 </button>
               ))}
             </div>
