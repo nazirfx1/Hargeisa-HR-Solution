@@ -60,15 +60,17 @@ export default function SiteHeader() {
       <div
         aria-hidden="true"
         onClick={() => setOpen(false)}
-        className={`fixed inset-0 z-[70] bg-midnight/70 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
-          open ? "opacity-100" : "pointer-events-none opacity-0"
+        className={`fixed inset-0 z-[70] bg-midnight/70 backdrop-blur-sm transition-all duration-300 lg:hidden ${
+          open ? "opacity-100" : "pointer-events-none invisible opacity-0"
         }`}
       />
 
       {/* Slide-in panel */}
       <div
-        className={`fixed right-0 top-0 z-[70] flex h-full w-[78%] max-w-xs flex-col bg-midnight text-white shadow-2xl transition-transform duration-300 ease-out lg:hidden ${
-          open ? "translate-x-0" : "pointer-events-none translate-x-full"
+        className={`fixed right-0 top-0 z-[70] flex h-full w-[78%] max-w-xs flex-col bg-midnight text-white shadow-2xl transition-[transform,visibility] duration-300 ease-out lg:hidden ${
+          open
+            ? "translate-x-0"
+            : "pointer-events-none invisible translate-x-full"
         }`}
         aria-hidden={!open}
         role="dialog"

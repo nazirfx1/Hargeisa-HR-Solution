@@ -28,7 +28,10 @@ export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
     queueMicrotask(() => {
       const storedLang = localStorage.getItem(LANG_STORAGE_KEY);
-      if (storedLang === "so" || storedLang === "en") setLangState(storedLang);
+      if (storedLang === "so" || storedLang === "en") {
+        setLangState(storedLang);
+        document.documentElement.lang = storedLang;
+      }
     });
   }, []);
 

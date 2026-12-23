@@ -242,14 +242,18 @@ export default function ContactSection() {
   const [quizJson, setQuizJson] = useState("");
 
   useEffect(() => {
-    queueMicrotask(() => {
+    const read = () => {
       try {
         const raw = sessionStorage.getItem(QUIZ_KEY);
         if (raw) setQuizJson(raw);
       } catch {
         // ignore
       }
-    });
+    };
+    queueMicrotask(read);
+    // Quiz may be completed after this section mounted — re-read on demand.
+    window.addEventListener("hhr:quiz", read);
+    return () => window.removeEventListener("hhr:quiz", read);
   }, []);
 
   const waUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage)}`;

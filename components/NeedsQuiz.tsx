@@ -104,6 +104,9 @@ export default function NeedsQuiz() {
     } catch {
       // storage unavailable — still navigate
     }
+    // Let the contact section pick up fresh quiz results (it may have
+    // mounted before the quiz was completed).
+    window.dispatchEvent(new Event("hhr:quiz"));
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   }
 
