@@ -37,7 +37,7 @@ upscaling); only file format/size as published by the source.
 | --- | --- | --- | --- | --- |
 | `public/partners/premier-bank.png` | Premier Bank (Somaliland/Somalia) — https://www.premierbank.so | https://www.premierbank.so/wp-content/uploads/2020/07/logo.png | PNG, 118×71, transparent | © Premier Bank — used with permission as a listed partner |
 | `public/partners/ibs-bank.png` | IBS Bank — https://ibsbank.so | https://ibsbank.so/wp-content/uploads/2025/01/cropped-ibsbg.png | PNG, 2058×554, transparent | © IBS Bank — used with permission as a listed partner |
-| `public/partners/amal-bank.png` | Amal Bank — https://amalbankso.so | https://amalbankso.so/wp-content/uploads/2017/06/site-logo.png | PNG, 316×37, transparent | © Amal Bank — used with permission as a listed partner |
+| `public/partners/amal-bank.png` | Amal Bank — https://amalbankso.so | https://amalexpress.com/wp-content/uploads/2022/09/Amal-Bank-LOGO-2.png | PNG, 1200×774 (source 9064×5850), transparent | © Amal Bank — used with permission as a listed partner |
 | `public/partners/sonyo.jpg` | SONYO — Somaliland National Youth Organization — https://www.sonyo.org | https://sonyo.org/wp-content/uploads/2021/05/SONYO-LAST-1-e1621789789145.jpg | JPEG, 320×116, white background | © SONYO — used with permission as a listed partner |
 
 > Note: `women-of-distinction-forum` has no confirmed official source;

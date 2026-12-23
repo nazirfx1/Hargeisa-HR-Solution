@@ -308,7 +308,7 @@ export default function ContactSection() {
             <div
               role="tablist"
               aria-label={t.contact.title}
-              className="flex rounded-lg bg-ink/5 p-1 ring-1 ring-ink/10 dark:bg-white/5 dark:ring-white/10"
+              className="flex rounded-full bg-ink/5 p-1.5 ring-1 ring-ink/10 dark:bg-white/5 dark:ring-white/10"
             >
               {(["employer", "seeker"] as const).map((k) => (
                 <button
@@ -317,7 +317,7 @@ export default function ContactSection() {
                   role="tab"
                   aria-selected={tab === k}
                   onClick={() => setTab(k)}
-                  className={`min-h-11 flex-1 rounded-md px-3 text-sm font-semibold transition sm:text-base ${
+                  className={`min-h-11 flex-1 rounded-full px-3 text-sm font-semibold transition sm:text-base ${
                     tab === k
                       ? "brand-gradient text-white"
                       : "text-ink/60 hover:text-ink dark:text-ice/70 dark:hover:text-white"

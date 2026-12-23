@@ -34,9 +34,6 @@ export const partners: Partner[] = [
     logo: "/partners/amal-bank.png",
     alt: "Amal Bank logo",
     url: "https://amalbankso.so",
-    // Official logo is white-on-transparent — needs a dark tile to be visible.
-    darkTile: true,
-    logoAspect: "316 / 37",
   },
   {
     name: "SONYO NGO",
