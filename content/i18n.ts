@@ -138,6 +138,8 @@ const en = {
     error: "Something went wrong. Please try again or email us directly.",
     required: "This field is required",
     invalidEmail: "Enter a valid email address",
+    tooShort: "Please write a few more details (at least 10 characters)",
+    cvInvalid: "CV must be a PDF or DOCX file under 4 MB",
   },
   footer: {
     tagline: "HR solutions for Hargeisa and beyond.",
@@ -296,6 +298,8 @@ const so: typeof en = {
     error: "Wax baa khaldan. Fadlan dib u day mar kale ama ii soo email noogu haye.",
     required: "Banankaani waa loo baahan yahay",
     invalidEmail: "Geli email saxda ah",
+    tooShort: "Fadlan qor faahfaahin dheeraad ah (ugu yaraan 10 xaraf)",
+    cvInvalid: "CV-gu waa inuusan ka badan 4 MB wuxuuna noqdaa PDF ama DOCX",
   },
   footer: {
     tagline: "Xalado HR ee Hargeysa iyo ka baxsan.",

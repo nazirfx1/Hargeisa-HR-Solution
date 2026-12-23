@@ -13,7 +13,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Tab = "employer" | "seeker";
 type Status = "idle" | "sending" | "success" | "error";
-type Errors = Partial<Record<"name" | "email" | "message" | "consent", string>>;
+type Errors = Partial<
+  Record<"name" | "email" | "message" | "consent" | "cv", string>
+>;
 
 interface EnquiryFormProps {
   kind: Tab;
@@ -60,11 +62,20 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
     const email = String(fd.get("email") ?? "").trim();
     const message = String(fd.get("message") ?? "").trim();
     const consent = fd.get("consent") === "on";
+    const cv = fd.get("cv");
 
-    if (name.length < 2) next.name = t.contact.required;
+    if (name.length < 2 || name.length > 100) next.name = t.contact.required;
     if (!EMAIL_RE.test(email)) next.email = t.contact.invalidEmail;
-    if (message.length < 2) next.message = t.contact.required;
+    if (message.length < 10 || message.length > 5000)
+      next.message = t.contact.tooShort;
     if (!consent) next.consent = t.contact.required;
+    if (cv instanceof File && cv.size > 0) {
+      const ext = cv.name.toLowerCase().split(".").pop() ?? "";
+      const okType = ["application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"].includes(cv.type);
+      if (cv.size > 4 * 1024 * 1024 || !(okType || ext === "pdf" || ext === "docx")) {
+        next.cv = t.contact.cvInvalid;
+      }
+    }
 
     setErrors(next);
     if (Object.keys(next).length > 0) return;
@@ -75,7 +86,9 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
         method: "POST",
         body: fd,
       });
-      const data: { ok?: boolean } = await res.json().catch(() => ({}));
+      const data: { ok?: boolean; fields?: string[] } = await res
+        .json()
+        .catch(() => ({}));
       if (res.ok && data.ok) {
         try {
           sessionStorage.removeItem(APPLY_KEY);
@@ -83,6 +96,24 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
           // ignore
         }
         setStatus("success");
+      } else if (res.status === 400 && Array.isArray(data.fields)) {
+        const mapped: Errors = {};
+        for (const f of data.fields) {
+          if (f === "name" || f === "email" || f === "consent") {
+            mapped[f] =
+              f === "email" ? t.contact.invalidEmail : t.contact.required;
+          } else if (f === "message") {
+            mapped.message = t.contact.tooShort;
+          } else if (f === "cv_size" || f === "cv_type") {
+            mapped.cv = t.contact.cvInvalid;
+          }
+        }
+        if (Object.keys(mapped).length > 0) {
+          setErrors(mapped);
+          setStatus("idle");
+        } else {
+          setStatus("error");
+        }
       } else {
         setStatus("error");
       }
@@ -216,6 +247,7 @@ function EnquiryForm({ kind, quizJson, applyJob }: EnquiryFormProps) {
             accept=".pdf,.docx"
             className="mt-1.5 w-full text-sm text-ink/70 file:mr-4 file:rounded-full file:border-0 file:bg-royal file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white dark:text-ice/80"
           />
+          {errors.cv && <p className={errCls}>{errors.cv}</p>}
         </div>
       )}
 
